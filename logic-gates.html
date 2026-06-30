@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Logic Gates Quick Exam Notes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #333;
+            margin: 20px;
+            background-color: #fff;
+        }
+        .gate-section {
+            margin-bottom: 25px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 15px;
+            background-color: #fafafa;
+        }
+        .gate-header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 2px solid #0056b3;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+        .gate-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #0056b3;
+        }
+        .gate-algebraic {
+            font-size: 16px;
+            font-weight: bold;
+            color: #d9534f;
+        }
+        .definition {
+            margin-bottom: 15px;
+            font-style: normal;
+        }
+        .grid-container {
+            display: flex;
+            gap: 20px;
+        }
+        .grid-cell {
+            flex: 1;
+        }
+        .section-subtitle {
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 6px;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .svg-container {
+            text-align: center;
+            padding: 10px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        svg {
+            max-height: 70px;
+            width: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gate-section">
+        <div class="gate-header">
+            <div class="gate-title">1. AND Gate</div>
+            <div class="gate-algebraic">F = A · B</div>
+        </div>
+        <div class="definition">
+            <strong>Definition:</strong> The AND gate is a basic digital logic circuit that performs logical multiplication. Its output is high (1) only when all of its inputs are simultaneously high (1), otherwise the output is low (0).
+        </div>
+        <div class="grid-container">
+            <div class="grid-cell">
+                <div class="section-subtitle">Circuit Diagram</div>
+                <div class="svg-container">
+                    <svg viewBox="0 0 100 50">
+                        <path d="M20,10 L50,10 A15,15 0 0,1 50,40 L20,40 Z" fill="none" stroke="#000" stroke-width="2"/>
+                        <line x1="5" y1="18" x2="20" y2="18" stroke="#000" stroke-width="2"/>
+                        <line x1="5" y1="32" x2="20" y2="32" stroke="#000" stroke-width="2"/>
+                        <line x1="65" y1="25" x2="90" y2="25" stroke="#000" stroke-width="2"/>
+                        <text x="8" y="15" font-size="8">A</text>
+                        <text x="8" y="29" font-size="8">B</text>
+                        <text x="82" y="21" font-size="8">F</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="grid-cell">
+                <div class="section-subtitle">Truth Table</div>
+                <table>
+                    <thead><tr><th>A</th><th>B</th><th>F</th></tr></thead>
+                    <tbody>
+                        <tr><td>0</td><td>0</td><td>0</td></tr>
+                        <tr><td>0</td><td>1</td><td>0</td></tr>
+                        <tr><td>1</td><td>0</td><td>0</td></tr>
+                        <tr><td>1</td><td>1</td><td>1</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="gate-section">
+        <div class="gate-header">
+            <div class="gate-title">2. OR Gate</div>
+            <div class="gate-algebraic">F = A + B</div>
+        </div>
+        <div class="definition">
+            <strong>Definition:</strong> The OR gate is a basic digital logic circuit that performs logical addition. Its output is high (1) if at least one of its inputs is high (1), and it outputs a low (0) only when all inputs are low (0).
+        </div>
+        <div class="grid-container">
+            <div class="grid-cell">
+                <div class="section-subtitle">Circuit Diagram</div>
+                <div class="svg-container">
+                    <svg viewBox="0 0 100 50">
+                        <path d="M15,10 Q30,10 50,10 Q68,25 50,40 Q30,40 15,40 Q25,25 15,10 Z" fill="none" stroke="#000" stroke-width="2"/>
+                        <line x1="5" y1="18" x2="20" y2="18" stroke="#000" stroke-width="2"/>
+                        <line x1="5" y1="32" x2="20" y2="32" stroke="#000" stroke-width="2"/>
+                        <line x1="59" y1="25" x2="90" y2="25" stroke="#000" stroke-width="2"/>
+                        <text x="8" y="15" font-size="8">A</text>
+                        <text x="8" y="29" font-size="8">B</text>
+                        <text x="82" y="21" font-size="8">F</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="grid-cell">
+                <div class="section-subtitle">Truth Table</div>
+                <table>
+                    <thead><tr><th>A</th><th>B</th><th>F</th></tr></thead>
+                    <tbody>
+                        <tr><td>0</td><td>0</td><td>0</td></tr>
+                        <tr><td>0</td><td>1</td><td>1</td></tr>
+                        <tr><td>1</td><td>0</td><td>1</td></tr>
+                        <tr><td>1</td><td>1</td><td>1</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="gate-section">
+        <div class="gate-header">
+            <div class="gate-title">3. NOT Gate (Inverter)</div>
+            <div class="gate-algebraic">F = A'</div>
+        </div>
+        <div class="definition">
+            <strong>Definition:</strong> The NOT gate is a single-input digital circuit that performs logical inversion or negation. Its output is always the exact opposite state of its input, producing a high (1) output from a low (0) input and vice versa.
+        </div>
+        <div class="grid-container">
+            <div class="grid-cell">
+                <div class="section-subtitle">Circuit Diagram</div>
+                <div class="svg-container">
+                    <svg viewBox="0 0 100 50">
+                        <polygon points="25,10 55,25 25,40" fill="none" stroke="#000" stroke-width="2"/>
+                        <circle cx="59" cy="25" r="3" fill="none" stroke="#000" stroke-width="2"/>
+                        <line x1="5" y1="25" x2="25" y2="25" stroke="#000" stroke-width="2"/>
+                        <line x1="62" y1="25" x2="90" y2="25" stroke="#000" stroke-width="2"/>
+                        <text x="8" y="21" font-size="8">A</text>
+                        <text x="82" y="21" font-size="8">F</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="grid-cell">
+                <div class="section-subtitle">Truth Table</div>
+                <table>
+                    <thead><tr><th>A</th><th>F</th></tr></thead>
+                    <tbody>
+                        <tr><td>0</td><td>1</td></tr>
+                        <tr><td>1</td><td>0</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="gate-section">
+        <div class="gate-header">
+            <div class="gate-title">4. NAND Gate</div>
+            <div class="gate-algebraic">F = (A · B)'</div>
+        </div>
+        <div class="definition">
+            <strong>Definition:</strong> The NAND gate is a universal logic gate that produces an inverted AND operation. Its output is low (0) only when all of its inputs are high (1), and outputs a high (1) for all other input combinations.
+        </div>
+        <div class="grid-container">
+            <div class="grid-cell">
+                <div class="section-subtitle">Circuit Diagram</div>
+                <div class="svg-container">
+                    <svg viewBox="0 0 100 50">
+                        <path d="M20,10 L48,10 A14,14 0 0,1 48,40 L20,40 Z" fill="none" stroke="#000" stroke-width="2"/>
+                        <circle cx="65" cy="25" r="3" fill="none" stroke="#000" stroke-width="2"/>
+                        <line x1="5" y1="18" x2="20" y2="18" stroke="#000" stroke-width="2"/>
+                        <line x1="5" y1="32" x2="20" y2="32" stroke="#000" stroke-width="2"/>
+                        <line x1="68" y1="25" x2="90" y2="25" stroke="#000" stroke-width="2"/>
+                        <text x="8" y="15" font-size="8">A</text>
+                        <text x="8" y="29" font-size="8">B</text>
+                        <text x="82" y="21" font-size="8">F</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="grid-cell">
+                <div class="section-subtitle">Truth Table</div>
+                <table>
+                    <thead><tr><th>A</th><th>B</th><th>F</th></tr></thead>
+                    <tbody>
+                        <tr><td>0</td><td>0</td><td>1</td></tr>
+                        <tr><td>0</td><td>1</td><td>1</td></tr>
+                        <tr><td>1</td><td>0</td><td>1</td></tr>
+                        <tr><td>1</td><td>1</td><td>0</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="gate-section">
+        <div class="gate-header">
+            <div class="gate-title">5. NOR Gate</div>
+            <div class="gate-algebraic">F = (A + B)'</div>
+        </div>
+        <div class="definition">
+            <strong>Definition:</strong> The NOR gate is a universal logic gate that produces an inverted OR operation. Its output is high (1) only when all of its inputs are low (0), otherwise it outputs a low (0).
+        </div>
+        <div class="grid-container">
+            <div class="grid-cell">
+                <div class="section-subtitle">Circuit Diagram</div>
+                <div class="svg-container">
+                    <svg viewBox="0 0 100 50">
+                        <path d="M15,10 Q30,10 46,10 Q62,25 46,40 Q30,40 15,40 Q25,25 15,10 Z" fill="none" stroke="#000" stroke-width="2"/>
+                        <circle cx="52" cy="25" r="3" fill="none" stroke="#000" stroke-width="2"/>
+                        <line x1="5" y1="18" x2="19" y2="18" stroke="#000" stroke-width="2"/>
+                        <line x1="5" y1="32" x2="19" y2="32" stroke="#000" stroke-width="2"/>
+                        <line x1="55" y1="25" x2="90" y2="25" stroke="#000" stroke-width="2"/>
+                        <text x="8" y="15" font-size="8">A</text>
+                        <text x="8" y="29" font-size="8">B</text>
+                        <text x="82" y="21" font-size="8">F</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="grid-cell">
+                <div class="section-subtitle">Truth Table</div>
+                <table>
+                    <thead><tr><th>A</th><th>B</th><th>F</th></tr></thead>
+                    <tbody>
+                        <tr><td>0</td><td>0</td><td>1</td></tr>
+                        <tr><td>0</td><td>1</td><td>0</td></tr>
+                        <tr><td>1</td><td>0</td><td>0</td></tr>
+                        <tr><td>1</td><td>1</td><td>0</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="gate-section">
+        <div class="gate-header">
+            <div class="gate-title">6. XOR Gate (Exclusive-OR)</div>
+            <div class="gate-algebraic">F = A ⊕ B</div>
+        </div>
+        <div class="definition">
+            <strong>Definition:</strong> The XOR gate is a digital circuit that performs exclusive addition and acts as an inequality detector. Its output is high (1) if the inputs are different, and outputs a low (0) when both inputs are identical.
+        </div>
+        <div class="grid-container">
+            <div class="grid-cell">
+                <div class="section-subtitle">Circuit Diagram</div>
+                <div class="svg-container">
+                    <svg viewBox="0 0 100 50">
+                        <path d="M11,10 Q21,25 11,40" fill="none" stroke="#000" stroke-width="2"/>
+                        <path d="M16,10 Q31,10 51,10 Q69,25 51,40 Q31,40 16,40 Q26,25 16,10 Z" fill="none" stroke="#000" stroke-width="2"/>
+                        <line x1="5" y1="18" x2="13" y2="18" stroke="#000" stroke-width="2"/>
+                        <line x1="5" y1="32" x2="13" y2="32" stroke="#000" stroke-width="2"/>
+                        <line x1="60" y1="25" x2="90" y2="25" stroke="#000" stroke-width="2"/>
+                        <text x="5" y="14" font-size="8">A</text>
+                        <text x="5" y="29" font-size="8">B</text>
+                        <text x="82" y="21" font-size="8">F</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="grid-cell">
+                <div class="section-subtitle">Truth Table</div>
+                <table>
+                    <thead><tr><th>A</th><th>B</th><th>F</th></tr></thead>
+                    <tbody>
+                        <tr><td>0</td><td>0</td><td>0</td></tr>
+                        <tr><td>0</td><td>1</td><td>1</td></tr>
+                        <tr><td>1</td><td>0</td><td>1</td></tr>
+                        <tr><td>1</td><td>1</td><td>0</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="gate-section">
+        <div class="gate-header">
+            <div class="gate-title">7. XNOR Gate (Exclusive-NOR)</div>
+            <div class="gate-algebraic">F = A ⊙ B</div>
+        </div>
+        <div class="definition">
+            <strong>Definition:</strong> The XNOR gate is a digital circuit that performs logical equivalence and acts as an equality detector. Its output is high (1) if both inputs are identical, and outputs a low (0) when the inputs are different.
+        </div>
+        <div class="grid-container">
+            <div class="grid-cell">
+                <div class="section-subtitle">Circuit Diagram</div>
+                <div class="svg-container">
+                    <svg viewBox="0 0 100 50">
+                        <path d="M11,10 Q21,25 11,40" fill="none" stroke="#000" stroke-width="2"/>
+                        <path d="M16,10 Q31,10 47,10 Q63,25 47,40 Q31,40 16,40 Q26,25 16,10 Z" fill="none" stroke="#000" stroke-width="2"/>
+                        <circle cx="53" cy="25" r="3" fill="none" stroke="#000" stroke-width="2"/>
+                        <line x1="5" y1="18" x2="13" y2="18" stroke="#000" stroke-width="2"/>
+                        <line x1="5" y1="32" x2="13" y2="32" stroke="#000" stroke-width="2"/>
+                        <line x1="56" y1="25" x2="90" y2="25" stroke="#000" stroke-width="2"/>
+                        <text x="5" y="14" font-size="8">A</text>
+                        <text x="5" y="29" font-size="8">B</text>
+                        <text x="82" y="21" font-size="8">F</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="grid-cell">
+                <div class="section-subtitle">Truth Table</div>
+                <table>
+                    <thead><tr><th>A</th><th>B</th><th>F</th></tr></thead>
+                    <tbody>
+                        <tr><td>0</td><td>0</td><td>1</td></tr>
+                        <tr><td>0</td><td>1</td><td>0</td></tr>
+                        <tr><td>1</td><td>0</td><td>0</td></tr>
+                        <tr><td>1</td><td>1</td><td>1</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        console.log("Exam Notes Ready.");
+    </script>
+</body>
+</html>
