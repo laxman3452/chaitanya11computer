@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Science Exam Notes</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --bg-color: #f8f9fa;
+            --text-color: #333;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+        }
+
+        .note-section {
+            background: var(--card-bg);
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        /* Underline effect requested for topics and subtopics */
+        .main-topic {
+            color: #c0392b;
+            text-decoration: underline;
+            font-size: 24px;
+            margin-top: 0;
+            text-transform: uppercase;
+        }
+
+        .sub-topic {
+            color: var(--primary-color);
+            text-decoration: underline;
+            font-size: 18px;
+            margin-top: 15px;
+            margin-bottom: 8px;
+        }
+
+        ul {
+            margin-top: 5px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Computer Science Quick Exam Notes</h1>
+        <p>Simplified Revision Guide based on Curriculum Development Centre, Nepal</p>
+        <input type="text" id="searchInput" class="search-box" placeholder="Type to search topics (e.g., Super computer, Analog)...">
+    </header>
+
+    <div id="notesContainer">
+
+        <div class="note-section">
+            <h2 class="main-topic">1. Fifth Generation Computer</h2>
+            <p><strong>Definition:</strong> These computers are still in development and aim to use Artificial Intelligence (AI).</p>
+            
+            <h3 class="sub-topic">Main Characteristics:</h3>
+            <ul>
+                <li>Uses <span class="highlight">Biochips</span> as processing components.</li>
+                <li>Input and output use <span class="highlight">speech (voice)</span> and graphics images.</li>
+                <li>Uses <span class="highlight">Artificial Intelligence (AI)</span> for problem-solving and reasoning.</li>
+                <li>Can understand <span class="highlight">natural human languages</span>.</li>
+                <li>Based on <span class="highlight">parallel processing architecture</span>.</li>
+                <li>Easy to use despite complex internal technology.</li>
+                <li>Utilizes quantum computation and nanotechnology.</li>
+            </ul>
+        </div>
+
+        <div class="note-section">
+            <h2 class="main-topic">2. Classification of Computers</h2>
+            <p>Computers are classified into different types based on five main categories:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Basis of Classification</th>
+                        <th>Types / Examples</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="highlight">On the basis of Work</span></td>
+                        <td>Analog, Digital, Hybrid</td>
+                    </tr>
+                    <tr>
+                        <td><span class="highlight">On the basis of Size</span></td>
+                        <td>Super, Mainframe, Mini, Micro</td>
+                    </tr>
+                    <tr>
+                        <td><span class="highlight">On the basis of Brand</span></td>
+                        <td>IBM PC, IBM Compatible, Apple/Macintosh</td>
+                    </tr>
+                    <tr>
+                        <td><span class="highlight">On the basis of Model</span></td>
+                        <td>XT Computer, AT Computer, PS/2 Computer</td>
+                    </tr>
+                    <tr>
+                        <td><span class="highlight">On the basis of Purpose</span></td>
+                        <td>Specific Purpose, General Purpose</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="note-section">
+            <h2 class="main-topic">3. Classification based on Working Principle</h2>
+            
+            <h3 class="sub-topic">Analog Computer</h3>
+            <ul>
+                <li>Works on continuous physical data (like temperature, pressure, voltage).</li>
+                <li>Does not use discrete values; gives approximate wave signals.</li>
+                <li><span class="highlight">Examples:</span> Speedometer, Thermometer, Barometer, Seismograph.</li>
+            </ul>
+
+            <h3 class="sub-topic">Digital Computer</h3>
+            <ul>
+                <li>Works with binary digits (<span class="highlight">0 and 1</span>).</li>
+                <li>Operates by counting and performing mathematical calculations.</li>
+                <li><span class="highlight">Examples:</span> PC, Laptop, Smartphones.</li>
+            </ul>
+
+            <h3 class="sub-topic">Hybrid Computer</h3>
+            <ul>
+                <li>Combines the best features of both analog and digital computers.</li>
+                <li>Can process both continuous signals and discrete data.</li>
+                <li>Used in specialized fields like hospitals (to measure heartbeats) and jet planes.</li>
+            </ul>
+
+            <h3 class="sub-topic">Difference Between Analog and Digital Computer</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Analog Computer</th>
+                        <th>Digital Computer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Works with physical values (temperature, pressure).</td>
+                        <td>Works with binary digits (0 and 1).</td>
+                    </tr>
+                    <tr>
+                        <td>Based on continuous data.</td>
+                        <td>Based on discrete (separate) data.</td>
+                    </tr>
+                    <tr>
+                        <td>Very low accuracy.</td>
+                        <td>High accuracy.</td>
+                    </tr>
+                    <tr>
+                        <td>Faster in speed.</td>
+                        <td>Slower than analog computers.</td>
+                    </tr>
+                    <tr>
+                        <td>No or limited storage capacity.</td>
+                        <td>High storage capacity.</td>
+                    </tr>
+                    <tr>
+                        <td>Cannot be reprogrammed (single purpose).</td>
+                        <td>Can be reprogrammed (multi-purpose).</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="note-section">
+            <h2 class="main-topic">4. Classification based on Size</h2>
+            
+            <h3 class="sub-topic">Super Computer</h3>
+            <ul>
+                <li>Largest, fastest, and most expensive computer type.</li>
+                <li>Contains multiple CPUs for parallel processing.</li>
+                <li><span class="highlight">Applications:</span> Weather forecasting, oil exploration, aerospace engineering, and defense systems.</li>
+                <li><span class="highlight">Examples:</span> CRAY-XMP/14, CYBER 205.</li>
+            </ul>
+
+            <h3 class="sub-topic">Mainframe Computer</h3>
+            <ul>
+                <li>Large storage capacity and very high processing speed.</li>
+                <li>Supports hundreds of users and terminals at the same time.</li>
+                <li>Often called an <span class="highlight">"Enterprise Server"</span>.</li>
+                <li>Used in large organizations like banks, insurance companies, and railways.</li>
+                <li><span class="highlight">Examples:</span> IBM 1401, ICL 2959/10.</li>
+            </ul>
+
+            <h3 class="sub-topic">Mini Computer</h3>
+            <ul>
+                <li>Medium-sized computer (smaller than mainframe, bigger than micro).</li>
+                <li>Supports around 50 users or terminals.</li>
+                <li>Often used in medium-sized organizations as a centralized server.</li>
+                <li><span class="highlight">Examples:</span> IBM AS, PDP 11, HP 9000.</li>
+            </ul>
+
+            <h3 class="sub-topic">Micro Computer</h3>
+            <ul>
+                <li>Smallest computer type, using a <span class="highlight">microprocessor</span> as its CPU.</li>
+                <li>Designed as a single-user system (Home PC or Personal Computer).</li>
+                <li>Supports GUI (Graphical User Interface) and multimedia.</li>
+                <li><span class="highlight">Examples:</span> Desktop, Laptop, Handheld devices.</li>
+            </ul>
+        </div>
+
+        <div class="note-section">
+            <h2 class="main-topic">5. Types of Microcomputers</h2>
+            
+            <h3 class="sub-topic">Desktop Computer</h3>
+            <ul>
+                <li>A non-mobile computer designed to stay in one dedicated location on a desk.</li>
+                <li>Consists of separate parts like monitor, CPU cabinet, keyboard, and mouse.</li>
+            </ul>
+
+            <h3 class="sub-topic">Laptop Computer</h3>
+            <ul>
+                <li>Light, compact, and portable personal computer.</li>
+                <li>Contains a rechargeable battery to work without direct mains power.</li>
+                <li>Features a built-in screen, keyboard, and trackpad.</li>
+            </ul>
+
+            <h3 class="sub-topic">Handheld Computer (Palmtop)</h3>
+            <ul>
+                <li>Small enough to fit literally in the palm of your hand.</li>
+                <li>Less powerful than desktops or laptops; running on mobile operating systems.</li>
+            </ul>
+
+            <h3 class="sub-topic">Personal Digital Assistant (PDA)</h3>
+            <ul>
+                <li>Similar to a palmtop but typically uses a <span class="highlight">touch screen</span> and a stylus pen instead of a physical keyboard.</li>
+                <li>Mainly used as digital diaries for email, documents, and appointments.</li>
+            </ul>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // Simple Search Filter Functionality
+    document.getElementById('searchInput').addEventListener('keyup', function() {
+        let filter = this.value.toLowerCase();
+        let sections = document.querySelectorAll('.note-section');
+
+        sections.forEach(function(section) {
+            let text = section.textContent.toLowerCase();
+            if(text.includes(filter)) {
+                section.style.display = "";
+            } else {
+                section.style.display = "none";
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
