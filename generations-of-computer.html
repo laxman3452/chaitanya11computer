@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generations of Computers</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --bg-color: #f8f9fa;
+            --text-color: #333;
+            --table-header-bg: #2980b9;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            margin-top: 40px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 8px;
+        }
+
+        h3 {
+            color: var(--accent-color);
+            margin-top: 25px;
+            font-size: 1.3rem;
+            transition: color 0.3s ease;
+        }
+
+        /* Table Styling */
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border-radius: 4px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+        }
+
+        th {
+            background-color: var(--table-header-bg);
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr.highlight-row {
+            background-color: #e8f4fd !important;
+            border: 2px solid var(--accent-color);
+        }
+
+        /* List Styling */
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 10px;
+        }
+
+        li::before {
+            content: "•";
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 1.5rem;
+            position: absolute;
+            left: 5px;
+            top: -4px;
+        }
+
+        strong {
+            color: #111;
+        }
+
+        /* Active section highlight style */
+        .generation-section {
+            padding: 10px 15px;
+            border-left: 4px solid transparent;
+            transition: all 0.3s ease;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .generation-section:hover {
+            border-left-color: var(--accent-color);
+            background-color: #fcfcfc;
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .container { padding: 20px; }
+            th, td { padding: 8px 10px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>1. Generations of Computers (Summary Table)</h1>
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>Generation</th>
+                    <th>Period</th>
+                    <th>Core Technology</th>
+                    <th>Primary Memory</th>
+                    <th>Secondary Storage</th>
+                    <th>Key Examples</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr id="row-1st">
+                    <td><strong>1st</strong></td>
+                    <td>1945–1954</td>
+                    <td>Vacuum tubes / Thermionic valves</td>
+                    <td>Acoustic delay lines</td>
+                    <td>Magnetic tape / Punched cards</td>
+                    <td>Mark I, ENIAC, EDVAC, UNIVAC</td>
+                </tr>
+                <tr id="row-2nd">
+                    <td><strong>2nd</strong></td>
+                    <td>1955–1964</td>
+                    <td>Transistors (Germanium/Silicon)</td>
+                    <td>Magnetic core</td>
+                    <td>Magnetic disks / Punched cards</td>
+                    <td>IBM 1401, ICL 2950/10, PDP-8, IBM 7090</td>
+                </tr>
+                <tr id="row-3rd">
+                    <td><strong>3rd</strong></td>
+                    <td>1965–1979</td>
+                    <td>Integrated Circuits (ICs)</td>
+                    <td>Semiconductor memory</td>
+                    <td>Magnetic disks</td>
+                    <td>IBM 360, NCR 395, PDP-11, STAR</td>
+                </tr>
+                <tr id="row-4th">
+                    <td><strong>4th</strong></td>
+                    <td>1980–Present</td>
+                    <td>Microprocessors (LSI / VLSI)</td>
+                    <td>High-speed semiconductor memory</td>
+                    <td>Magnetic disk, Optical disk, Portable storage</td>
+                    <td>CRAY-1, Apple II, IBM PCs, Intel PCs</td>
+                </tr>
+                <tr id="row-5th">
+                    <td><strong>5th</strong></td>
+                    <td>Present & Beyond</td>
+                    <td>Biochips / Ultra Large Scale Integration (ULSI)</td>
+                    <td>Quantum / Nano-tech based</td>
+                    <td>Advanced high-capacity systems</td>
+                    <td>Future AI systems, Natural language processors</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>2. Key Characteristics by Generation</h2>
+
+    <div class="generation-section" data-gen="1st">
+        <h3>First Generation (1945–1954)</h3>
+        <ul>
+            <li><strong>Speed & OS:</strong> Very slow (few kilohertz); no programmed operating system used.</li>
+            <li><strong>Size & Heat:</strong> Extremely large; generated massive heat and required heavy air-cooling systems.</li>
+            <li><strong>Language & Use:</strong> Programmed using binary/machine language; very difficult to program; limited to scientific research (not for commercial use).</li>
+            <li><strong>Operation:</strong> Could only solve one problem at a time (non-versatile).</li>
+        </ul>
+    </div>
+
+    <div class="generation-section" data-gen="2nd">
+        <h3>Second Generation (1955–1964)</h3>
+        <ul>
+            <li><strong>Improvements:</strong> Smaller, faster (speed changed from milliseconds to microseconds), and cheaper than 1st Gen.</li>
+            <li><strong>Language & OS:</strong> Progressed to assembly language; utilized a Batch operating system.</li>
+            <li><strong>Utility:</strong> More reliable, produced less heat, and became available for commercial use alongside scientific research.</li>
+        </ul>
+    </div>
+
+    <div class="generation-section" data-gen="3rd">
+        <h3>Third Generation (1965–1979)</h3>
+        <ul>
+            <li><strong>I/O Devices:</strong> Keyboards and monitors were introduced for user input and output.</li>
+            <li><strong>Speed:</strong> Computational time reduced from microseconds to nanoseconds (around 12 MHz).</li>
+            <li><strong>OS & Software:</strong> Introduced multiprogramming Operating Systems (e.g., UNIX and MULTICS) and high-level programming languages.</li>
+            <li><strong>Production:</strong> Commercial manufacturing became highly widespread and cost-effective.</li>
+        </ul>
+    </div>
+
+    <div class="generation-section" data-gen="4th">
+        <h3>Fourth Generation (1980–Present)</h3>
+        <ul>
+            <li><strong>Speed:</strong> Extremely fast processing speeds (Gigahertz (GHz) became common).</li>
+            <li><strong>Interface & OS:</strong> Advanced Graphical User Interface (GUI) based operating systems were introduced.</li>
+            <li><strong>Features:</strong> Enabled multimedia, networking, distributed computing, and the use of sophisticated software.</li>
+            <li><strong>Physical Traits:</strong> Small, highly reliable, portable, and the cheapest among all previous generations.</li>
+        </ul>
+    </div>
+
+    <div class="generation-section" data-gen="5th">
+        <h3>Fifth Generation (Present and Beyond)</h3>
+        <ul>
+            <li><strong>Core Goal:</strong> To develop devices that respond to natural language input and possess self-organization and learning capabilities.</li>
+            <li><strong>Technology:</strong> Built on parallel processing architecture and Artificial Intelligence (AI).</li>
+            <li><strong>Interface:</strong> Input/output will utilize speech and graphics images; designed to understand and process natural human languages.</li>
+        </ul>
+    </div>
+
+</div>
+
+<script>
+    // JavaScript to link the lists with the table rows interactively
+    document.querySelectorAll('.generation-section').forEach(section => {
+        const gen = section.getAttribute('data-gen');
+        const targetRow = document.getElementById(`row-${gen}`);
+
+        section.addEventListener('mouseenter', () => {
+            if (targetRow) targetRow.classList.add('highlight-row');
+        });
+
+        section.addEventListener('mouseleave', () => {
+            if (targetRow) targetRow.classList.remove('highlight-row');
+        });
+    });
+</script>
+
+</body>
+</html>
