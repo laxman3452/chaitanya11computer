@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classification of Computers</title>
+    <style>
+        :root {
+            --primary: #1e293b;
+            --primary-light: #334155;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #0f172a;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+            --ibm-blue: #006699;
+            --apple-grey: #555555;
+            --compat-green: #16a34a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Navigation */
+        aside {
+            width: 280px;
+            background-color: var(--primary);
+            color: white;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        aside .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 1px solid var(--primary-light);
+            padding-bottom: 1rem;
+        }
+
+        aside nav ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        aside nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 0.75rem 1rem;
+            border-radius: 0.375rem;
+            display: block;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        aside nav a:hover, aside nav a.active {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        /* Main Content Area */
+        main {
+            margin-left: 280px;
+            flex-1: 1;
+            padding: 3rem;
+            max-width: 1100px;
+            width: calc(100% - 280px);
+        }
+
+        header {
+            margin-bottom: 3rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 1.5rem;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        section {
+            background: var(--card-bg);
+            border-radius: 0.75rem;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            border: 1px solid var(--border);
+            scroll-margin-top: 2rem;
+        }
+
+        section h2 {
+            font-size: 1.75rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-left: 5px solid var(--accent);
+            padding-left: 0.75rem;
+        }
+
+        .sub-section {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: var(--bg);
+            border-radius: 0.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .sub-section h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .meta-item {
+            background: white;
+            padding: 0.75rem 1rem;
+            border-radius: 0.375rem;
+            border: 1px solid var(--border);
+        }
+
+        .meta-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .meta-value {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        ul {
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Diagrams styling */
+        .diagram-container {
+            margin: 1.5rem 0;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .diagram-caption {
+            text-align: center;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        /* Comparison Table */
+        .table-responsive {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+        }
+
+        th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--bg);
+        }
+
+        /* Interactive Elements */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 0.25rem;
+            text-transform: uppercase;
+        }
+        .badge-brand { background-color: #dbeafe; color: #1e40af; }
+        .badge-model { background-color: #fef3c7; color: #92400e; }
+        .badge-purpose { background-color: #d1fae5; color: #065f46; }
+
+        .bonus-tag {
+            background: linear-gradient(45deg, #f59e0b, #ef4444);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            aside {
+                width: 100%;
+                position: relative;
+                bottom: auto;
+                padding: 1rem;
+            }
+            main {
+                margin-left: 0;
+                width: 100%;
+                padding: 1.5rem;
+            }
+            .meta-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside>
+        <div class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            CompClassify v1.0
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#brand" class="nav-link active">1. Basis of Brand</a></li>
+                <li><a href="#model" class="nav-link map-link">2. Basis of Model</a></li>
+                <li><a href="#purpose" class="nav-link map-link">3. Basis of Purpose</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main>
+        <header>
+            <h1>Computer Classification Guide</h1>
+            <p>A comprehensive overview of computers classified by Manufacturer Brand, Architectural Model, and Application Purpose.</p>
+        </header>
+
+        <!-- 1. CLASSIFICATION ON THE BASIS OF BRAND -->
+        <section id="brand">
+            <h2>1. Classification on the Basis of Brand</h2>
+            <p>Computers are classified into three main categories based on the brand/manufacturer: IBM PC, IBM Compatible, and Apple/Macintosh.</p>
+            
+            <!-- Topology/Brand Diagram -->
+            <div class="diagram-container">
+                <svg width="600" height="220" viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Main Hub -->
+                    <rect x="220" y="10" width="160" height="40" rx="5" fill="#1e293b" />
+                    <text x="300" y="35" fill="white" font-family="sans-serif" font-size="14" text-anchor="middle" font-weight="bold">Brand Classification</text>
+                    
+                    <!-- Lines -->
+                    <path d="M 300 50 L 100 110 M 300 50 L 300 110 M 300 50 L 500 110" stroke="#94a3b8" stroke-width="2" />
+                    
+                    <!-- IBM PC Node -->
+                    <rect x="20" y="110" width="160" height="70" rx="5" fill="#006699" />
+                    <text x="100" y="135" fill="white" font-family="sans-serif" font-size="14" text-anchor="middle" font-weight="bold">A. IBM PC</text>
+                    <text x="100" y="155" fill="#e0f2fe" font-family="sans-serif" font-size="12" text-anchor="middle">Original / Branded</text>
+                    <text x="100" y="172" fill="#e0f2fe" font-family="sans-serif" font-size="11" text-anchor="middle" font-weight="bold">Market Share: ~28%</text>
+
+                    <!-- IBM Compatible Node -->
+                    <rect x="220" y="110" width="160" height="70" rx="5" fill="#16a34a" />
+                    <text x="300" y="135" fill="white" font-family="sans-serif" font-size="14" text-anchor="middle" font-weight="bold">B. IBM Compatibles</text>
+                    <text x="300" y="155" fill="#dcfce7" font-family="sans-serif" font-size="12" text-anchor="middle">Clones / Duplicates</text>
+                    <text x="300" y="172" fill="#dcfce7" font-family="sans-serif" font-size="11" text-anchor="middle" font-weight="bold">Global: ~64% | NP: ~95%</text>
+
+                    <!-- Apple Macintosh Node -->
+                    <rect x="420" y="110" width="160" height="70" rx="5" fill="#555555" />
+                    <text x="500" y="135" fill="white" font-family="sans-serif" font-size="14" text-anchor="middle" font-weight="bold">C. Apple/Macintosh</text>
+                    <text x="500" y="155" fill="#f3f4f6" font-family="sans-serif" font-size="12" text-anchor="middle">Different Architecture</text>
+                    <text x="500" y="172" fill="#f3f4f6" font-family="sans-serif" font-size="11" text-anchor="middle" font-weight="bold">Market Share: ~8%</text>
+                </svg>
+            </div>
+            <div class="diagram-caption">Diagram 1: Architectural & Market Share Breakdown by Brand Topology</div>
+
+            <!-- A. IBM PC -->
+            <div class="sub-section">
+                <h3>A. IBM PC (Personal Computer) <span class="badge badge-brand">IBM</span></h3>
+                <div class="meta-grid">
+                    <div class="meta-item">
+                        <div class="meta-label">Manufacturer</div>
+                        <div class="meta-value">IBM (USA, Est. 1924)</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Type</div>
+                        <div class="meta-value">Original / Branded</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Market Share</div>
+                        <div class="meta-value">Nearly 28% Global</div>
+                    </div>
+                </div>
+                <strong>Features:</strong>
+                <ul>
+                    <li>Highly reliable, durable, and superior quality.</li>
+                    <li>More costly than compatibles.</li>
+                    <li>Specifically designed for professional and scientific problem solvers.</li>
+                </ul>
+            </div>
+
+            <!-- B. IBM Compatibles -->
+            <div class="sub-section">
+                <h3>B. IBM Compatibles <span class="badge badge-brand">Compatibles</span></h3>
+                <div class="meta-grid">
+                    <div class="meta-item">
+                        <div class="meta-label">Manufacturer</div>
+                        <div class="meta-value">Third-party Companies</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Concept</div>
+                        <div class="meta-value">Clones / Duplicates</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Market Share</div>
+                        <div class="meta-value">64% Global (95% in Nepal)</div>
+                    </div>
+                </div>
+                <strong>Features:</strong>
+                <ul>
+                    <li>Can perform almost all tasks that an original IBM PC does.</li>
+                    <li>Cheaper and easily available in the market.</li>
+                    <li>Spare parts are easy to find and replace.</li>
+                </ul>
+                
+                <h4 style="margin: 1rem 0 0.5rem 0; color: var(--primary);">Similarities between IBM PC and IBM Compatibles:</h4>
+                <ul>
+                    <li>Both are based on the same architecture and principles.</li>
+                    <li><strong>Hardware Compatibility:</strong> Hardware recognized by one will work on the other.</li>
+                    <li><strong>Software Compatibility:</strong> Software programs run equally well on both.</li>
+                    <li>Under the same configuration, both deliver the same performance.</li>
+                </ul>
+            </div>
+
+            <!-- Comparison Table -->
+            <h4 style="margin: 2rem 0 0.5rem 0; color: var(--primary);">Differences: IBM PC vs. IBM Compatible</h4>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>IBM PC</th>
+                            <th>IBM Compatible</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Manufacturer</strong></td>
+                            <td>Developed only by IBM.</td>
+                            <td>Manufactured by other companies (clones/duplicates).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Quality & Reliability</strong></td>
+                            <td>Highly reliable, durable, and top quality.</td>
+                            <td>Less reliable, less durable, and lower quality.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cost</strong></td>
+                            <td>Costly.</td>
+                            <td>Cheaper and budget-friendly.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Target Audience</strong></td>
+                            <td>Designed for professionals and scientists.</td>
+                            <td>Designed for general users.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Availability</strong></td>
+                            <td>Harder to find; expensive proprietary parts.</td>
+                            <td>Easily available; easy-to-find spare parts.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- C. Apple/Macintosh Computer -->
+            <div class="sub-section">
+                <h3>C. Apple/Macintosh Computer <span class="badge badge-brand">Apple</span></h3>
+                <div class="meta-grid">
+                    <div class="meta-item">
+                        <div class="meta-label">Manufacturer</div>
+                        <div class="meta-value">Apple Corporation (USA, Est. 1970)</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Market Share</div>
+                        <div class="meta-value">Nearly 8% Global</div>
+                    </div>
+                </div>
+                <ul>
+                    <li><strong>Core Difference:</strong> They use an entirely different hardware and software architecture compared to IBM.</li>
+                    <li><strong>Compatibility:</strong> Incompatible with IBM. Apple software cannot run on IBM computers, and IBM software cannot run on Apple computers.</li>
+                    <li><strong>Strengths:</strong> Famous for high-quality graphics and smooth performance. Widely used in Desktop Publishing (DTP) houses, design, and media industries.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 2. CLASSIFICATION ON THE BASIS OF MODEL -->
+        <section id="model">
+            <h2>2. Classification on the Basis of Model</h2>
+            <p>Based on the design, technology, and generation, computers are classified into three architectural models: XT, AT, and PS/2.</p>
+            
+            <!-- Topology/Model Diagram -->
+            <div class="diagram-container">
+                <svg width="600" height="160" viewBox="0 0 600 160" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Timeline horizontal line -->
+                    <line x1="50" y1="80" x2="550" y2="80" stroke="#94a3b8" stroke-width="4" stroke-dasharray="8 4" />
+                    
+                    <!-- Arrow head -->
+                    <polygon points="550,75 565,80 550,85" fill="#94a3b8" />
+
+                    <!-- XT Node -->
+                    <circle cx="100" y="80" r="25" fill="#f59e0b" />
+                    <text x="100" y="85" fill="white" font-family="sans-serif" font-size="12" text-anchor="middle" font-weight="bold">XT</text>
+                    <text x="100" y="130" fill="#0f172a" font-family="sans-serif" font-size="12" text-anchor="middle" font-weight="bold">Extended Tech</text>
+                    <text x="100" y="148" fill="#475569" font-family="sans-serif" font-size="11" text-anchor="middle">~4.77 MHz</text>
+
+                    <!-- AT Node -->
+                    <circle cx="300" y="80" r="25" fill="#2563eb" />
+                    <text x="300" y="85" fill="white" font-family="sans-serif" font-size="12" text-anchor="middle" font-weight="bold">AT</text>
+                    <text x="300" y="130" fill="#0f172a" font-family="sans-serif" font-size="12" text-anchor="middle" font-weight="bold">Advanced Tech</text>
+                    <text x="300" y="148" fill="#475569" font-family="sans-serif" font-size="11" text-anchor="middle">> 2 GHz Speeds</text>
+
+                    <!-- PS/2 Node -->
+                    <circle cx="500" y="80" r="25" fill="#16a34a" />
+                    <text x="500" y="85" fill="white" font-family="sans-serif" font-size="12" text-anchor="middle" font-weight="bold">PS/2</text>
+                    <text x="500" y="130" fill="#0f172a" font-family="sans-serif" font-size="12" text-anchor="middle" font-weight="bold">Personal System-2</text>
+                    <text x="500" y="148" fill="#475569" font-family="sans-serif" font-size="11" text-anchor="middle">Modern/Portable</text>
+                </svg>
+            </div>
+            <div class="diagram-caption">Diagram 2: Technological Evolution of Computer Models</div>
+
+            <!-- A. XT -->
+            <div class="sub-section">
+                <h3>A. XT (Extended Technology) <span class="badge badge-model">Intel 8086/8088</span></h3>
+                <div class="meta-grid">
+                    <div class="meta-item">
+                        <div class="meta-label">Microprocessors</div>
+                        <div class="meta-value">Intel 8080, 8086, or 8088</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Speed</div>
+                        <div class="meta-value">Around 4.77 MHz (Very slow)</div>
+                    </div>
+                </div>
+                <strong>Limitations:</strong>
+                <ul>
+                    <li>Less flexible.</li>
+                    <li>Cannot run modern Graphical User Interface (GUI) software like newer versions of Windows.</li>
+                </ul>
+            </div>
+
+            <!-- B. AT -->
+            <div class="sub-section">
+                <h3>B. AT (Advanced Technology) <span class="badge badge-model">Intel 80286-80486</span></h3>
+                <div class="meta-grid">
+                    <div class="meta-item">
+                        <div class="meta-label">Microprocessors</div>
+                        <div class="meta-value">Intel 80286, 80386, or 80486</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Speed</div>
+                        <div class="meta-value">Faster (reaching > 2 GHz)</div>
+                    </div>
+                </div>
+                <strong>Features:</strong>
+                <ul>
+                    <li>Highly flexible and can run almost all types of modern software.</li>
+                    <li>Contains additional coprocessors to handle complex mathematical operations smoothly.</li>
+                </ul>
+            </div>
+
+            <!-- C. PS/2 -->
+            <div class="sub-section">
+                <h3>C. PS/2 (Personal System-2) <span class="badge badge-model">Modern Architecture</span></h3>
+                <div class="meta-grid">
+                    <div class="meta-item">
+                        <div class="meta-label">History</div>
+                        <div class="meta-value">Released early 1990s (Refined AT)</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Primary OS</div>
+                        <div class="meta-value">Originally OS/2, now Windows</div>
+                    </div>
+                </div>
+                <strong>Features:</strong>
+                <ul>
+                    <li>Much faster and more efficient than older AT models.</li>
+                    <li>Most modern laptops and portable computers belong to this category.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 3. CLASSIFICATION ON THE BASIS OF PURPOSE -->
+        <section id="purpose">
+            <h2>3. Classification on the Basis of Purpose</h2>
+            <p>Computers are categorized according to their intended target application into General Purpose and Specific Purpose configurations.</p>
+            
+            <!-- Topology/Purpose Diagram -->
+            <div class="diagram-container">
+                <svg width="600" height="180" viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Left Block: General -->
+                    <rect x="30" y="20" width="240" height="130" rx="8" fill="#f8fafc" stroke="#2563eb" stroke-width="2" />
+                    <text x="150" y="50" fill="#2563eb" font-family="sans-serif" font-size="16" text-anchor="middle" font-weight="bold">General Purpose</text>
+                    <text x="150" y="80" fill="#475569" font-family="sans-serif" font-size="12" text-anchor="middle">Versatile & Multi-tasking</text>
+                    <text x="150" y="105" fill="#0f172a" font-family="sans-serif" font-size="11" text-anchor="middle">Homes, Schools, Offices</text>
+                    <text x="150" y="125" fill="#475569" font-family="sans-serif" font-size="11" text-anchor="middle">Word Processing, Gaming, Browsing</text>
+
+                    <!-- Versus Label -->
+                    <circle cx="300" y="85" r="20" fill="#64748b" />
+                    <text x="300" y="90" fill="white" font-family="sans-serif" font-size="12" text-anchor="middle" font-weight="bold">VS</text>
+
+                    <!-- Right Block: Specific -->
+                    <rect x="330" y="20" width="240" height="130" rx="8" fill="#f8fafc" stroke="#ef4444" stroke-width="2" />
+                    <text x="450" y="50" fill="#ef4444" font-family="sans-serif" font-size="16" text-anchor="middle" font-weight="bold">Specific Purpose</text>
+                    <text x="450" y="80" fill="#475569" font-family="sans-serif" font-size="12" text-anchor="middle">Single-Task Dedicated</text>
+                    <text x="450" y="105" fill="#0f172a" font-family="sans-serif" font-size="11" text-anchor="middle">Medical, Meteorology, Industry</text>
+                    <text x="450" y="125" fill="#475569" font-family="sans-serif" font-size="11" text-anchor="middle">Weather, MRI, Traffic, Navigation</text>
+                </svg>
+            </div>
+            <div class="diagram-caption">Diagram 3: Functional Diversity Mapping (General vs. Specific Roles)</div>
+
+            <!-- A. General Purpose -->
+            <div class="sub-section">
+                <h3>A. General Purpose Computers <span class="badge badge-purpose">Everyday Tasks</span></h3>
+                <p><strong>Definition:</strong> Computers designed to perform a wide variety of everyday tasks.</p>
+                <p style="margin-top: 0.5rem;"><strong>Usage:</strong> These are the standard computers we see today in schools, offices, and homes.</p>
+                <p style="margin-top: 0.5rem;"><strong>Applications:</strong> Used for word processing, browsing the internet, gaming, accounting, playing multimedia (music/videos), and publication work.</p>
+            </div>
+
+            <!-- B. Specific Purpose -->
+            <div class="sub-section">
+                <h3>B. Specific Purpose Computers <span class="bonus-tag">Bonus for Extra Marks!</span></h3>
+                <p><strong>Definition:</strong> Computers designed to perform only one specific task with high accuracy and speed.</p>
+                <p style="margin-top: 0.5rem;"><strong>Usage:</strong> They cannot perform general tasks like typing a document.</p>
+                <p style="margin-top: 0.5rem;"><strong>Applications:</strong> Weather forecasting, traffic light control, aircraft navigation, medical diagnostic equipment (like MRI or ECG machines), and industrial automation.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const links = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section');
+
+            // Scroll spy activation matching active tabs to scroll height
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (pageYOffset >= (sectionTop - 200)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                links.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+            // Smooth scrolling navigation
+            links.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href');
+                    document.querySelector(targetId).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
