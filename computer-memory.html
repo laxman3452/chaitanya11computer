@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive Guide to Computer Memory</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #2563eb;
+            --secondary: #0f172a;
+            --accent: #3b82f6;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #334155;
+            --text-dark: #0f172a;
+            --border: #e2e8f0;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --warning: #ea580c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 0;
+        }
+
+        #progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: transparent;
+            z-index: 1000;
+        }
+
+        #progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--primary-light);
+            transition: width 0.1s ease-out;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            display: flex;
+            gap: 2rem;
+            padding: 0 1rem;
+        }
+
+        nav.sidebar {
+            width: 300px;
+            position: sticky;
+            top: 2rem;
+            height: fit-content;
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        nav.sidebar h3 {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        nav.sidebar ul {
+            list-style: none;
+        }
+
+        nav.sidebar li {
+            margin-bottom: 0.5rem;
+        }
+
+        nav.sidebar a {
+            display: block;
+            padding: 0.6rem 1rem;
+            color: var(--text);
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        nav.sidebar a:hover, nav.sidebar a.active {
+            color: var(--primary-light);
+            background: #eff6ff;
+            padding-left: 1.25rem;
+        }
+
+        main.content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            color: var(--text-dark);
+            margin: 1.5rem 0 0.75rem 0;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        ul.styled-list {
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        ul.styled-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        .grid-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .feature-item {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-light);
+        }
+
+        /* Diagrams styling */
+        .diagram {
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+
+        .diagram-title {
+            font-weight: bold;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .flex-diagram {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .diagram-box {
+            background: var(--card-bg);
+            border: 2px solid var(--primary-light);
+            border-radius: 6px;
+            padding: 1rem;
+            min-width: 140px;
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .diagram-box.accent {
+            border-color: #ea580c;
+        }
+
+        .diagram-arrow {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            font-weight: bold;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .rom-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .rom-box {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            padding: 1.25rem;
+            border-radius: 8px;
+        }
+
+        .rom-box h4 {
+            color: var(--primary-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .hit-miss-container {
+            display: flex;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .hit-box {
+            flex: 1;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .hit-box h4 { color: var(--success); margin-bottom: 0.5rem;}
+
+        .miss-box {
+            flex: 1;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .miss-box h4 { color: var(--danger); margin-bottom: 0.5rem;}
+
+        .exam-card {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+        }
+
+        .exam-badge {
+            background: var(--success);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        .exam-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .exam-point {
+            background: white;
+            padding: 1.25rem;
+            border-radius: 8px;
+            border-top: 4px solid var(--success);
+        }
+
+        footer {
+            background: var(--secondary);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 968px) {
+            .container {
+                flex-direction: column;
+            }
+            nav.sidebar {
+                width: 100%;
+                position: relative;
+                top: 0;
+            }
+            nav.sidebar ul {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+            .exam-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <header>
+        <h1>Computer Memory Architecture</h1>
+        <p>An Interactive, Comprehensive Single-Page Technical Guide</p>
+    </header>
+
+    <div class="container">
+        <nav class="sidebar">
+            <h3>Table of Contents</h3>
+            <ul>
+                <li><a href="#intro" class="nav-link active">1. Introduction</a></li>
+                <li><a href="#primary" class="nav-link">2. Primary Memory</a></li>
+                <li><a href="#ram" class="nav-link">3. RAM (SRAM vs DRAM)</a></li>
+                <li><a href="#rom" class="nav-link">4. ROM & Types</a></li>
+                <li><a href="#ram-vs-rom" class="nav-link">5. RAM vs ROM</a></li>
+                <li><a href="#cache" class="nav-link">6. Cache Memory</a></li>
+                <li><a href="#secondary" class="nav-link">7. Secondary Memory</a></li>
+                <li><a href="#devices" class="nav-link">8. Storage Devices</a></li>
+                <li><a href="#comparison" class="nav-link">9. Memory Comparison</a></li>
+                <li><a href="#exam" class="nav-link">10. Exam Value-Add</a></li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            <!-- Section 1 -->
+            <section id="intro" class="card">
+                <h2>1. Introduction to Computer Memory</h2>
+                <p>Computer memory is the storage space in the computer where data and instructions are kept. It is broadly divided into two main categories: Primary Memory and Secondary Memory.</p>
+                
+                <div class="diagram">
+                    <div class="diagram-title">Diagram: Global Memory Classification</div>
+                    <div class="flex-diagram">
+                        <div class="diagram-box">Computer Memory</div>
+                        <div class="diagram-arrow">➔</div>
+                        <div class="diagram-box accent">Primary Memory</div>
+                        <div class="diagram-box accent">Secondary Memory</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2 -->
+            <section id="primary" class="card">
+                <h2>2. Primary Memory (Main Memory)</h2>
+                <p>Primary memory (also known as system memory, main memory, or internal memory) acts as the immediate working area for the computer's CPU.</p>
+                
+                <h3>The Three Core Tasks of Primary Memory:</h3>
+                <ul class="styled-list">
+                    <li>Holds data waiting to be processed.</li>
+                    <li>Holds instructions (programs) needed to process that data.</li>
+                    <li>Holds processed data temporarily before it is sent to an output or secondary storage device.</li>
+                </ul>
+
+                <div class="diagram">
+                    <div class="diagram-title">Diagram: Primary Memory CPU Pipeline</div>
+                    <div class="flex-diagram">
+                        <div class="diagram-box">Input Data / Code</div>
+                        <div class="diagram-arrow">➔</div>
+                        <div class="diagram-box" style="border-color: var(--success)">Primary Memory</div>
+                        <div class="diagram-arrow">➔</div>
+                        <div class="diagram-box" style="border-color: var(--danger)">CPU Core</div>
+                    </div>
+                </div>
+
+                <h3>Key Features of Primary Memory:</h3>
+                <div class="grid-features">
+                    <div class="feature-item"><strong>Direct Access:</strong> Directly accessible by the CPU.</div>
+                    <div class="feature-item"><strong>Active Storage:</strong> Stores elements currently in active operation.</div>
+                    <div class="feature-item"><strong>Volatility:</strong> Cleared on power loss (Except ROM).</div>
+                    <div class="feature-item"><strong>Speed & Cost:</strong> Ultra-fast, high cost relative to size.</div>
+                    <div class="feature-item"><strong>Material:</strong> Silicon semiconductor built.</div>
+                    <div class="feature-item"><strong>Non-portable:</strong> Permanently affixed.</div>
+                </div>
+            </section>
+
+            <!-- Section 3 -->
+            <section id="ram" class="card">
+                <h2>3. RAM (Random Access Memory)</h2>
+                <p>RAM is the primary read-and-write memory of a computer. It is volatile, meaning all stored information is lost instantly when the power supply is cut off.</p>
+                
+                <h3>What RAM Stores:</h3>
+                <ul class="styled-list">
+                    <li>Instructions waiting to be executed by the CPU.</li>
+                    <li>Instructions currently being executed.</li>
+                    <li>Data waiting to be processed.</li>
+                    <li>Data currently being processed.</li>
+                    <li>Data waiting to be sent to an output device.</li>
+                </ul>
+
+                <h3>Types of RAM: SRAM vs. DRAM</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Static RAM (SRAM)</th>
+                                <th>Dynamic RAM (DRAM)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Basic Component</strong></td><td>Flip-flop circuits using 6 transistors per cell.</td><td>1 transistor and 1 capacitor per cell.</td></tr>
+                            <tr><td><strong>Data Retention</strong></td><td>Holds data as long as power is ON.</td><td>Loses data after a few milliseconds; must be refreshed.</td></tr>
+                            <tr><td><strong>How It Stores Bits</strong></td><td>Stores bits as voltage.</td><td>Stores bits as an electrical charge.</td></tr>
+                            <tr><td><strong>Speed</strong></td><td>Extremely fast (&lt; 30 ns).</td><td>Slower (&gt; 40 ns).</td></tr>
+                            <tr><td><strong>Density & Size</strong></td><td>Low density (large cell size).</td><td>High density (small cell size).</td></tr>
+                            <tr><td><strong>Capacity</strong></td><td>Low capacity (typically up to few MB).</td><td>High capacity (typically up to several GB).</td></tr>
+                            <tr><td><strong>Power & Cost</strong></td><td>Consumes less power but highly expensive.</td><td>Consumes more power but much cheaper.</td></tr>
+                            <tr><td><strong>Example / Use</strong></td><td>Used as Cache Memory.</td><td>Used as System RAM (e.g., DDR4, DDR5).</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Section 4 -->
+            <section id="rom" class="card">
+                <h2>4. ROM (Read Only Memory)</h2>
+                <p>ROM is a non-volatile memory, meaning it retains its data permanently even when the computer is turned off. The CPU can only read data from it under normal operations.</p>
+                
+                <h3>Types of ROM:</h3>
+                <div class="rom-grid">
+                    <div class="rom-box">
+                        <h4>PROM</h4>
+                        <p><strong>Programmable ROM:</strong> Can be written to exactly once using a special hardware programmer device.</p>
+                    </div>
+                    <div class="rom-box">
+                        <h4>EPROM</h4>
+                        <p><strong>Erasable Programmable ROM:</strong> Erased by exposure to high-intensity Ultra-Violet (UV) light waves.</p>
+                    </div>
+                    <div class="rom-box">
+                        <h4>EEPROM</h4>
+                        <p><strong>Electrically Erasable PROM:</strong> Electrically wiped and rewritten directly in place inside the machine.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5 -->
+            <section id="ram-vs-rom" class="card">
+                <h2>5. Key Differences: RAM vs. ROM</h2>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>RAM (Random Access Memory)</th>
+                                <th>ROM (Read Only Memory)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Supports both read and write operations.</td><td>Supports only read operations.</td></tr>
+                            <tr><td>It is volatile (data is lost without power).</td><td>It is non-volatile (data is permanent).</td></tr>
+                            <tr><td>Used for loading programs and data currently in use.</td><td>Used for booting/starting up the computer (BIOS).</td></tr>
+                            <tr><td>Used for temporary I/O buffering.</td><td>Not used for buffering purposes.</td></tr>
+                            <tr><td>Highly expensive and faster than ROM.</td><td>Cheaper and slower than RAM.</td></tr>
+                            <tr><td>Handles the second operation after booting.</td><td>Handles the first operation (booting process) of the system.</td></tr>
+                            <tr><td>Larger capacity (typically several GBs).</td><td>Smaller capacity (typically a few MBs).</td></tr>
+                            <tr><td>Types: SRAM and DRAM.</td><td>Types: PROM, EPROM, and EEPROM.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Section 6 -->
+            <section id="cache" class="card">
+                <h2>6. Cache Memory</h2>
+                <p>Cache memory is a small, ultra-fast semiconductor memory located directly between the CPU and the Main Memory (RAM).</p>
+                <p><em>Origin:</em> The word "cache" comes from the French word "cacher", which means "to hide."</p>
+
+                <div class="diagram">
+                    <div class="diagram-title">Diagram: Cache Memory Architecture Topology</div>
+                    <div class="flex-diagram">
+                        <div class="diagram-box" style="background:#fef2f2;">CPU Core</div>
+                        <div class="diagram-arrow">⚡</div>
+                        <div class="diagram-box" style="background:#eff6ff;">Cache (SRAM)</div>
+                        <div class="diagram-arrow">➔</div>
+                        <div class="diagram-box" style="background:#f8fafc;">Main RAM (DRAM)</div>
+                    </div>
+                </div>
+
+                <h3>Cache Hit vs. Cache Miss:</h3>
+                <div class="hit-miss-container">
+                    <div class="hit-box">
+                        <h4>Cache Hit</h4>
+                        <p>Requested item is located immediately inside cache architecture. Served with near zero cycle delays.</p>
+                    </div>
+                    <div class="miss-box">
+                        <h4>Cache Miss</h4>
+                        <p>Requested entity missing from cache. Forces system fallback loop directly to the slower physical Main RAM.</p>
+                    </div>
+                </div>
+
+                <h3>Levels of Cache Memory:</h3>
+                <ul class="styled-list">
+                    <li><strong>L1 Cache (Primary Cache):</strong> Extremely fast but very small. Built directly inside the processor core chip.</li>
+                    <li><strong>L2 Cache (Secondary Cache):</strong> Slightly larger memory array space layout. Close proximity to CPU cores.</li>
+                    <li><strong>L3 Cache:</strong> High backup performance architecture pool shared universally across all execution multi-cores.</li>
+                </ul>
+            </section>
+
+            <!-- Section 7 -->
+            <section id="secondary" class="card">
+                <h2>7. Secondary Memory (Auxiliary Memory)</h2>
+                <p>To store data permanently, we use Secondary Memory (also called Auxiliary or Backup Storage).</p>
+                <div class="grid-features">
+                    <div class="feature-item"><strong>Non-volatile:</strong> Holds text, assets, code securely indefinitely without power active.</div>
+                    <div class="feature-item"><strong>Indirect Access:</strong> Must transit files into primary structural RAM space before parsing.</div>
+                    <div class="feature-item"><strong>High Capacity:</strong> Broad storage footprint layouts scaling deep across Gigabytes to Terabytes.</div>
+                </div>
+            </section>
+
+            <!-- Section 8 -->
+            <section id="devices" class="card">
+                <h2>8. Types of Secondary Storage Devices</h2>
+                
+                <h3>A. Magnetic Storage</h3>
+                <p><strong>Magnetic Tape:</strong> A sequential access device made of plastic ribbon (Mylar) coated with magnetic iron oxide.</p>
+                <p><strong>Magnetic Drum:</strong> A cylinder coated with magnetic oxide utilizing fixed recording heads per track channel.</p>
+                <p><strong>Magnetic Disk:</strong> Random-access. Consists of platter discs partitioned systematically into concentric <strong>tracks</strong> and sliced into structural <strong>sectors</strong> (e.g., HDDs).</p>
+
+                <h3>B. Optical Storage</h3>
+                <p>Polycarbonate wafers where data patterns are parsed using laser tracking optics lines. Long-term storage life maps.</p>
+                <ul class="styled-list">
+                    <li><strong>CD (Compact Disc):</strong> 700 MB – 800 MB storage ceiling limit.</li>
+                    <li><strong>DVD (Digital Versatile Disc):</strong> 4.7 GB standard space layout.</li>
+                    <li><strong>Blu-ray Disc:</strong> 25 GB per layer storage density profile tier.</li>
+                </ul>
+
+                <h3>C. Flash Memory & Solid State Drives (SSD)</h3>
+                <p><strong>Flash Memory:</strong> Removable non-volatile silicon system space lacking layout moving parts components (e.g. Pen Drives, SD Cards).</p>
+                <p><strong>Solid State Drive (SSD):</strong> Fast modernized HDD replacements based on flash semiconductors offering instantaneous low latency file operations.</p>
+            </section>
+
+            <!-- Section 9 -->
+            <section id="comparison" class="card">
+                <h2>Key Differences: Primary vs. Secondary Memory</h2>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Comparison Basis</th>
+                                <th>Primary Memory</th>
+                                <th>Secondary Memory</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Alternative Names</strong></td><td>Main Memory, Internal Memory, System Memory.</td><td>Auxiliary Memory, External Memory, Backup Storage.</td></tr>
+                            <tr><td><strong>CPU Access</strong></td><td>Directly accessible by the CPU processor lines.</td><td>Indirectly accessible via main system memory pipeline mappings.</td></tr>
+                            <tr><td><strong>Volatility</strong></td><td>Generally volatile (Except ROM lines).</td><td>Strictly non-volatile state.</td></tr>
+                            <tr><td><strong>Speed</strong></td><td>Extremely fast data bus execution access loops.</td><td>Significantly slower transit processing bounds.</td></tr>
+                            <tr><td><strong>Storage Capacity</strong></td><td>Limited workspace layout (8 GB to 32 GB typical).</td><td>Massive storage footprint bounds (256 GB to Terabytes).</td></tr>
+                            <tr><td><strong>Cost</strong></td><td>Highly expensive per storage unit metrics.</td><td>Highly cost-effective per unit footprint metrics.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Section 10 -->
+            <section id="exam" class="card exam-card">
+                <span class="exam-badge">Exam Strategy Focus Topic Checklist</span>
+                <h2>Why Do We Need Both Memory Types?</h2>
+                <p>If an examination questions why computing systems cannot run optimally utilizing a singular technical memory style, use these exact core rationales:</p>
+                <div class="exam-grid">
+                    <div class="exam-point">
+                        <strong>Why we can't use only Primary Memory:</strong>
+                        <p>Primary memory (RAM) is strictly volatile. Without auxiliary persistent arrays, files, operating environments, and configurations erase immediately upon system shutdowns.</p>
+                    </div>
+                    <div class="exam-point">
+                        <strong>Why we can't use only Secondary Memory:</strong>
+                        <p>Secondary layouts (HDDs/SSDs) run too slowly. Direct processor fetching loop steps to disk files introduce vast bottleneck states that halt operational speeds.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <p>Structured Computer Science Architecture Guide — Built as a Single Self-Contained Resource</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const progressBar = document.getElementById('progress-bar');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    if (targetSection) {
+                        window.scrollTo({
+                            top: targetSection.offsetTop - 20,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                const scrollPos = window.scrollY + 100;
+
+                sections.forEach(section => {
+                    if (scrollPos >= section.offsetTop && scrollPos < (section.offsetTop + section.offsetHeight)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                progressBar.style.width = scrolled + "%";
+            });
+        });
+    </script>
+</body>
+</html>
