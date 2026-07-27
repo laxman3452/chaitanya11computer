@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Computer System Components - Exam Notes</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-light: #eff6ff;
+      --diagram-bg: #0f172a;
+      --diagram-text: #38bdf8;
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-light: #1e293b;
+      --diagram-bg: #020617;
+      --diagram-text: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    header h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 0.375rem;
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* App Layout */
+    .app-container {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      max-width: 1400px;
+      margin: 0 auto;
+      min-height: calc(100vh - 65px);
+    }
+
+    /* Sidebar Navigation */
+    sidebar {
+      padding: 1.5rem;
+      border-right: 1px solid var(--border);
+      position: sticky;
+      top: 65px;
+      height: calc(100vh - 65px);
+      overflow-y: auto;
+    }
+
+    sidebar ul {
+      list-style: none;
+    }
+
+    sidebar li {
+      margin-bottom: 0.5rem;
+    }
+
+    sidebar a {
+      display: block;
+      padding: 0.6rem 0.8rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-radius: 0.375rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    sidebar a:hover, sidebar a.active {
+      background-color: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Main Content */
+    main {
+      padding: 2rem;
+      max-width: 900px;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 1.75rem;
+      scroll-margin-top: 80px;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.4rem;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      margin: 1.25rem 0 0.5rem 0;
+    }
+
+    p {
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    ul, ol {
+      margin-left: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* Diagram Styling */
+    .diagram-box {
+      background-color: var(--diagram-bg);
+      color: var(--diagram-text);
+      font-family: monospace;
+      padding: 1.25rem;
+      border-radius: 0.5rem;
+      overflow-x: auto;
+      white-space: pre;
+      font-size: 0.85rem;
+      line-height: 1.25;
+      margin: 1rem 0;
+      border: 1px solid var(--border);
+    }
+
+    /* Highlighting key terms */
+    .highlight {
+      background-color: var(--primary-light);
+      color: var(--primary);
+      padding: 0.1rem 0.3rem;
+      border-radius: 0.2rem;
+      font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .app-container {
+        grid-template-columns: 1fr;
+      }
+      sidebar {
+        display: none;
+      }
+      main {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Computer Science-I Notes</h1>
+    <div class="header-actions">
+      <button class="btn btn-secondary" onclick="toggleTheme()">🌓 Toggle Dark</button>
+      <button class="btn" onclick="copyAllNotes()">📋 Copy All Notes</button>
+    </div>
+  </header>
+
+  <div class="app-container">
+    <sidebar>
+      <nav>
+        <ul>
+          <li><a href="#overview" class="active">1. System Overview</a></li>
+          <li><a href="#diagram">2. Block Diagram</a></li>
+          <li><a href="#input-unit">3. Input Unit</a></li>
+          <li><a href="#cpu">4. Processing Unit (CPU)</a></li>
+          <li><a href="#registers">5. Essential Registers</a></li>
+          <li><a href="#memory-unit">6. Memory Unit</a></li>
+          <li><a href="#output-unit">7. Output Unit</a></li>
+        </ul>
+      </nav>
+    </sidebar>
+
+    <main id="notes-content">
+      
+      <!-- Section 1 -->
+      <section id="overview">
+        <h2>1. Computer System Overview</h2>
+        <p><strong>Computer:</strong> An electronic device that operates upon information or data. It accepts input data, stores data, performs arithmetic and logic operations, and outputs information in a desired format.</p>
+        <p><strong>Computer System:</strong> The integration of input unit, processing unit, and output unit working together alongside hardware and software to perform data processing activities.</p>
+        <p><strong>Two Main Sub-Systems:</strong></p>
+        <ul>
+          <li><strong>Software System:</strong> Programs and operating instructions.</li>
+          <li><strong>Hardware System:</strong> Physical electronic components.</li>
+        </ul>
+        <p><strong>Four Major Functional Units:</strong> Input Unit, Memory Unit, Processing Unit (CPU), and Output Unit.</p>
+      </section>
+
+      <!-- Section 2 -->
+      <section id="diagram">
+        <h2>2. Block Diagram of Basic Computer Organization</h2>
+        <p>Below is the standard block diagram required for exams:</p>
+        
+        <div class="diagram-box">
+               +--------------------------------------------+
+               |                 PROCESSOR                  |
+               |  +--------------------------------------+  |
+               |  |             CONTROL UNIT             |  |
+               |  | (Interprets instructions in sequence,|  |
+               |  |  issues commands to all components)  |  |
+               |  +-------------------+------------------+  |
+               |                      |                     |
+               |                      v                     |
+               |  +--------------------------------------+  |
+               |  |     ARITHMETIC LOGIC UNIT (ALU)      |  |
+               |  | (Performs arithmetic & logic ops)   |  |
+               |  +-------------------+------------------+  |
+               +----------^-------------------+-------------+
+                          |                   |              
+                          v                   v              
++---------------+  +--------------------------------------+  +---------------+
+|  INPUT UNIT   |=>|             MAIN MEMORY              |=>|  OUTPUT UNIT  |
+| (Data &       |  | (Holds data, instructions, and       |  | (Results of   |
+|  Instructions)|  |  results during processing)          |  |  processing)  |
++---------------+  +------------------+-------------------+  +---------------+
+                                      |                      
+                                      v                      
+                   +--------------------------------------+  
+                   |          AUXILIARY STORAGE           |  
+                   |     (Secondary backing storage)      |  
+                   +--------------------------------------+  
+
+Key:
+  ===> Data / Instruction Flow
+  ---> Control Signals / Commands
+        </div>
+      </section>
+
+      <!-- Section 3 -->
+      <section id="input-unit">
+        <h2>3. Input Unit</h2>
+        <p><strong>Definition:</strong> Formed by input devices attached to the computer system to interact with user data and instructions.</p>
+        <p><strong>Functions:</strong></p>
+        <ul>
+          <li>Accepts data and instructions from the outside world.</li>
+          <li>Converts input data into a suitable binary form (e.g., ASCII) acceptable by the computer.</li>
+          <li>Supplies converted data/instructions to the computer system for further processing.</li>
+        </ul>
+        <p><strong>Examples:</strong> Keyboard, Mouse, Scanner.</p>
+      </section>
+
+      <!-- Section 4 -->
+      <section id="cpu">
+        <h2>4. Central Processing Unit (CPU)</h2>
+        <p>The <strong>brain</strong> of the computer system responsible for fetching, interpreting, evaluating, and executing program instructions.</p>
+        
+        <h3>A. Control Unit (CU)</h3>
+        <ul>
+          <li>Provides timing and control signals to all operations in the computer.</li>
+          <li>Controls the flow of data between CPU, memory, and peripherals.</li>
+          <li>Fetches instructions from main memory, decodes them, and executes them in sequence.</li>
+        </ul>
+
+        <h3>B. Arithmetic Logic Unit (ALU)</h3>
+        <ul>
+          <li>Performs computing functions and operations on data.</li>
+          <li><strong>Arithmetic Operations:</strong> Addition, subtraction, multiplication, and division.</li>
+          <li><strong>Logical Operations:</strong> Logical comparisons (equal to, less than, greater than) and Boolean logic (AND, OR, NOT).</li>
+        </ul>
+      </section>
+
+      <!-- Section 5 -->
+      <section id="registers">
+        <h2>5. Essential CPU Registers</h2>
+        <p>High-speed temporary storage locations in the CPU made of transistors and flip-flops (CPU's working memory).</p>
+        <ol>
+          <li><strong>Program Counter (PC):</strong> Holds the address of the next instruction to be fetched.</li>
+          <li><strong>Instruction Register (IR):</strong> Holds the instruction most recently fetched.</li>
+          <li><strong>Memory Address Register (MAR):</strong> Contains the address in memory for read/write operations.</li>
+          <li><strong>Memory Buffer Register (MBR):</strong> Holds data values to be written to memory or recently read from memory.</li>
+          <li><strong>Accumulator (ACC):</strong> General-purpose register that stores temporary intermediate and final results produced by the ALU.</li>
+        </ol>
+      </section>
+
+      <!-- Section 6 -->
+      <section id="memory-unit">
+        <h2>6. Memory Unit (Storage Unit)</h2>
+        <p>Stores data, instructions, intermediate results, and final output before/during/after processing.</p>
+        
+        <h3>A. Primary Memory (Main Memory)</h3>
+        <ul>
+          <li>Communicates directly with the CPU.</li>
+          <li>Holds temporary data and instructions currently under execution.</li>
+          <li><strong>Volatile:</strong> Loses contents when power supply is interrupted.</li>
+          <li><em>Example:</em> RAM (Random Access Memory).</li>
+        </ul>
+
+        <h3>B. Secondary Storage (Auxiliary Memory)</h3>
+        <ul>
+          <li>Supplements main memory for high capacity permanent storage.</li>
+          <li><strong>Non-volatile:</strong> Retains data permanently even when power is turned off.</li>
+          <li><em>Examples:</em> Magnetic Disks, Optical Disks.</li>
+        </ul>
+      </section>
+
+      <!-- Section 7 -->
+      <section id="output-unit">
+        <h2>7. Output Unit</h2>
+        <p><strong>Definition:</strong> Formed by output devices attached to the computer system to present results to users.</p>
+        <p><strong>Functions:</strong></p>
+        <ul>
+          <li>Accepts binary results produced by the computer.</li>
+          <li>Converts binary results into a human-readable form.</li>
+          <li>Supplies converted results to the outside world/user.</li>
+        </ul>
+        <p><strong>Examples:</strong> Monitor, Printer, Speakers.</p>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // Dark Theme Toggle
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+    }
+
+    // Copy All Notes to Clipboard
+    function copyAllNotes() {
+      const notesContent = document.getElementById('notes-content').innerText;
+      navigator.clipboard.writeText(notesContent).then(() => {
+        alert('All notes copied to clipboard! Ready to paste into your study documents.');
+      }).catch(err => {
+        alert('Failed to copy: ', err);
+      });
+    }
+
+    // Active Navigation Highlight on Scroll
+    window.addEventListener('scroll', () => {
+      let current = '';
+      const sections = document.querySelectorAll('section');
+      
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        if (pageYOffset >= sectionTop - 100) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      const navLinks = document.querySelectorAll('sidebar a');
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
