@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concept of System Buses - Exam Notes</title>
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-card: #1e293b;
+            --bg-card-hover: #334155;
+            --accent-blue: #38bdf8;
+            --accent-green: #34d399;
+            --accent-amber: #fbbf24;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-family: var(--font-family);
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        header h1 {
+            color: var(--accent-blue);
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .section:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            color: var(--accent-blue);
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h3 {
+            color: var(--accent-amber);
+            font-size: 1.2rem;
+            margin: 16px 0 10px 0;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 10px;
+            color: #e2e8f0;
+        }
+
+        li::before {
+            content: "•";
+            position: absolute;
+            left: 8px;
+            color: var(--accent-blue);
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+
+        strong {
+            color: #fff;
+        }
+
+        /* Diagram Styling */
+        .diagram-container {
+            background-color: #0b1120;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+
+        .diagram-title {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        svg text {
+            font-family: var(--font-family);
+            user-select: none;
+        }
+
+        /* Interactive Bus Highlighting */
+        .bus-line {
+            transition: stroke 0.3s ease, stroke-width 0.3s ease;
+            cursor: pointer;
+        }
+
+        .bus-line:hover {
+            stroke-width: 8 !important;
+        }
+
+        /* Table Styling */
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            background: #0b1120;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #1e293b;
+            color: var(--accent-blue);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        /* Interactive Controls */
+        .toolbar {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background-color: var(--bg-card);
+            color: var(--accent-blue);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-blue);
+            color: var(--bg-primary);
+        }
+
+        .math {
+            font-family: 'Times New Roman', Times, serif;
+            font-style: italic;
+            font-weight: bold;
+            color: var(--accent-amber);
+        }
+
+        /* Print optimization */
+        @media print {
+            body {
+                background-color: #fff;
+                color: #000;
+            }
+            .section {
+                background: #fff;
+                border: 1px solid #ccc;
+                color: #000;
+                box-shadow: none;
+            }
+            h2, h3, header h1 {
+                color: #000;
+            }
+            .toolbar {
+                display: none;
+            }
+            table {
+                background: #fff;
+                color: #000;
+            }
+            th {
+                background: #eee;
+                color: #000;
+            }
+            th, td {
+                border-color: #ccc;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Concept of System Buses</h1>
+        <p></p>
+    </header>
+
+    <div class="toolbar">
+        <button class="btn" onclick="window.print()">🖨️ Print Notes</button>
+    </div>
+
+    <!-- Section 1: Concept of System Buses -->
+    <div class="section">
+        <h2>1. Concept of System Buses</h2>
+        
+        <h3>What is a System Bus?</h3>
+        <ul>
+            <li><strong>Bus Definition:</strong> A bus is a set of parallel electrical wires or communication pathways through which data, memory addresses, and control signals are transmitted from one part of a computer to another.</li>
+            <li><strong>Internal Bus:</strong> Connects key internal components on the motherboard, such as the CPU and Main Memory (RAM).</li>
+            <li><strong>Expansion Bus:</strong> Enables external peripheral devices (such as keyboard, mouse, monitor, printer) to access the CPU and memory.</li>
+        </ul>
+
+        <h3>Key Bus Characteristics</h3>
+        <ul>
+            <li><strong>Bus Width:</strong> Determines how much data can be transmitted at one single time. The wider the bus, the more data it can carry.</li>
+            <li><strong>Clock Speed:</strong> Measured in <strong>Megahertz (MHz)</strong>. Higher clock speed allows faster transmission of data, resulting in higher computer processing speed.</li>
+        </ul>
+    </div>
+
+ -->
+
+    <!-- Section 3: The Three Components of System Bus -->
+    <div class="section">
+        <h2>3. Components of System Bus</h2>
+
+        <h3>1. Data Bus</h3>
+        <ul>
+            <li><strong>Definition:</strong> The channel across which <strong>actual data</strong> and instructions are transferred between the CPU, memory, and I/O devices.</li>
+            <li><strong>Direction:</strong> <strong>Bi-directional</strong> (Two-way). The CPU can read data in from memory or send data out to memory.</li>
+            <li><strong>Bus Lines:</strong> Consists of <strong>8, 16, 32, or 64 parallel lines</strong>.</li>
+            <li><strong>Importance:</strong> Determines the data transfer rate and overall processing power of the computer system. Wider data buses transfer more data at a time.</li>
+        </ul>
+
+        <h3>2. Address Bus</h3>
+        <ul>
+            <li><strong>Definition:</strong> The channel used to carry the <strong>memory address</strong> or physical location of data being accessed.</li>
+            <li><strong>Direction:</strong> <strong>Unidirectional</strong> (One-way). Address signals flow only from the CPU to memory or peripheral devices.</li>
+            <li><strong>Bus Lines:</strong> Consists of <strong>16, 20, 24, or 32 parallel lines</strong>.</li>
+            <li><strong>Importance:</strong> Determines the maximum amount of physical memory the CPU can directly address. A computer with <span class="math">N</span> lines can address <span class="math">2<sup>N</sup></span> units of physical memory.</li>
+        </ul>
+
+        <h3>3. Control Bus</h3>
+        <ul>
+            <li><strong>Definition:</strong> The channel comprised of individual signal lines that carry <strong>timing and control signals</strong> between CPU and other hardware components.</li>
+            <li><strong>Direction:</strong> <strong>Bi-directional</strong> / Multi-directional. Transmits status signals and control commands across the system.</li>
+            <li><strong>Bus Lines:</strong> Typically consists of <strong>4 to 10 parallel lines</strong>.</li>
+            <li><strong>Importance:</strong> Coordinates system operations, preventing signal collisions during Read/Write operations and device status updates.</li>
+        </ul>
+    </div>
+
+    <!--  -->
+    <div class="section">
+        <h2>Difference Between</h2>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Data Bus</th>
+                        <th>Address Bus</th>
+                        <th>Control Bus</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Primary Role</strong></td>
+                        <td>Transfers actual data & instructions</td>
+                        <td>Carries memory addresses</td>
+                        <td>Carries timing & control signals</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Direction</strong></td>
+                        <td><span style="color: var(--accent-green);">Bi-directional</span> (2-way)</td>
+                        <td><span style="color: var(--accent-amber);">Unidirectional</span> (CPU → Memory/IO)</td>
+                        <td><span style="color: var(--accent-blue);">Bi-directional</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Number of Lines</strong></td>
+                        <td>8, 16, 32, or 64 lines</td>
+                        <td>16, 20, 24, or 32 lines</td>
+                        <td>4 to 10 lines</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Key Impact</strong></td>
+                        <td>Determines processing power & speed</td>
+                        <td>Determines maximum addressable memory capacity (<span class="math">2<sup>N</sup></span>)</td>
+                        <td>Coordinates and synchronizes system operations</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Interactive highlight script
+        document.querySelectorAll('.bus-line').forEach(line => {
+            line.addEventListener('mouseenter', function() {
+                this.style.filter = 'drop-shadow(0px 0px 8px ' + this.getAttribute('stroke') + ')';
+            });
+            line.addEventListener('mouseleave', function() {
+                this.style.filter = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
