@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Output Devices Study Note</title>
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --heading-color: #0f172a;
+            --primary-color: #2563eb;
+            --border-color: #e2e8f0;
+            --table-header-bg: #2563eb;
+            --table-header-text: #ffffff;
+            --table-row-alt: #f1f5f9;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #cbd5e1;
+            --heading-color: #f8fafc;
+            --primary-color: #3b82f6;
+            --border-color: #334155;
+            --table-header-bg: #1d4ed8;
+            --table-header-text: #ffffff;
+            --table-row-alt: #182234;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--border-color);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        h1, h2, h3 {
+            color: var(--heading-color);
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        .toggle-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .toggle-btn:hover {
+            opacity: 0.9;
+        }
+
+        .card {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .search-box {
+            margin: 20px 0 10px 0;
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-size: 14px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--table-header-bg);
+            color: var(--table-header-text);
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--table-row-alt);
+        }
+
+        .highlight {
+            background-color: #fef08a !important;
+            color: #000 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>What are Output Devices?</h1>
+            <button class="toggle-btn" id="themeToggle">Toggle Dark Mode</button>
+        </header>
+
+        <p>Output devices take data processed by the computer and translate it into a human-understandable form such as text, graphics, video, or audio.</p>
+        
+        <p><strong>Output is broadly categorized into two types:</strong></p>
+        
+        <div class="card">
+            <ul>
+                <li><strong>Hard Copy Output:</strong> Permanent, physical output on paper or physical film (e.g., printed pages).</li>
+                <li><strong>Soft Copy Output:</strong> Temporary, electronic, intangible output displayed on screens or played as sound.</li>
+            </ul>
+        </div>
+
+        <h2>Soft Copy Devices: Monitors</h2>
+        <p>A monitor is the most common soft-copy display device. Monitors are divided into:</p>
+
+        <div class="card">
+            <ul>
+                <li><strong>Monochrome Display:</strong> Displays text/graphics using a single color (e.g., green or white on a dark background).</li>
+                <li><strong>Color Display:</strong> Displays images using a wide spectrum of colors (historically up to 256 colors at a time in early systems, now millions).</li>
+            </ul>
+        </div>
+
+        <h3>Factors Affecting Image Clarity:</h3>
+        <div class="card">
+            <ul>
+                <li><strong>Resolution:</strong> The number of horizontal and vertical pixels forming the image (e.g., 800 × 600 or 1024 × 768). A higher pixel density produces a sharper, clearer image.</li>
+                <li><strong>Refresh Rate:</strong> The speed at which pixels are re-energized per second. Higher refresh rates keep the screen bright and eliminate visible flicker.</li>
+            </ul>
+        </div>
+
+        <h2>Comparision between LCD, CRT and LED monitors</h2>
+        
+        <input type="text" id="searchInput" class="search-box" placeholder="Type to search in comparison table...">
+
+        <div class="table-container">
+            <table id="comparisonTable">
+                <thead>
+                    <tr>
+                        <th>Feature / Point</th>
+                        <th>CRT Monitor</th>
+                        <th>LCD Monitor</th>
+                        <th>LED Monitor</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1. Full Form</strong></td>
+                        <td>CRT stands for Cathode Ray Tube.</td>
+                        <td>LCD stands for Liquid Crystal Display.</td>
+                        <td>LED stands for Light Emitting Diode.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. Size and Shape</strong></td>
+                        <td>CRT monitors are big, heavy, and shaped like a bulky box.</td>
+                        <td>LCD monitors are flat, thin, and light in weight.</td>
+                        <td>LED monitors are super thin, flat, and very light.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. Power Usage</strong></td>
+                        <td>CRT monitors use a lot of electricity to work.</td>
+                        <td>LCD monitors use much less electricity than CRT monitors.</td>
+                        <td>LED monitors use the lowest amount of electricity.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>4. Picture Quality</strong></td>
+                        <td>CRT monitors display average picture quality on the screen.</td>
+                        <td>LCD monitors display sharp and clear pictures.</td>
+                        <td>LED monitors display the brightest and best picture quality.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>5. Heat Generation</strong></td>
+                        <td>CRT monitors get very hot while they are running.</td>
+                        <td>LCD monitors stay cool and produce very little heat.</td>
+                        <td>LED monitors stay cool and produce almost no heat.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>6. Eye Comfort</strong></td>
+                        <td>CRT screens flicker and can strain your eyes easily.</td>
+                        <td>LCD screens do not flicker and are easy on your eyes.</td>
+                        <td>LED screens do not flicker and are very safe for your eyes.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>7. Side View Angle</strong></td>
+                        <td>CRT screens look clear even when you look from the sides.</td>
+                        <td>LCD screens look dark when you view them from the sides.</td>
+                        <td>LED screens look clear even when viewed from wide side angles.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>8. Market Status</strong></td>
+                        <td>CRT monitors are old technology and are no longer sold in stores.</td>
+                        <td>LCD monitors are affordable and common in schools and offices.</td>
+                        <td>LED monitors are modern and are the main choice in stores today.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Dark / Light Mode Toggle Functionality
+        const themeToggleBtn = document.getElementById('themeToggle');
+        
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = document.body.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                document.body.removeAttribute('data-theme');
+            } else {
+                document.body.setAttribute('data-theme', 'dark');
+            }
+        });
+
+        // Search Filter for Table
+        const searchInput = document.getElementById('searchInput');
+        const tableRows = document.querySelectorAll('#comparisonTable tbody tr');
+
+        searchInput.addEventListener('keyup', function() {
+            const filter = this.value.toLowerCase();
+
+            tableRows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                if (text.includes(filter)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
