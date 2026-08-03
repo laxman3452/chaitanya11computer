@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Optical Input Devices</title>
+  <style>
+    :root {
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-light: #eff6ff;
+      --border: #e2e8f0;
+      --accent-note: #fef3c7;
+      --accent-note-border: #f59e0b;
+      --accent-note-text: #92400e;
+      --accent-advantage: #dcfce7;
+      --accent-advantage-border: #16a34a;
+      --accent-advantage-text: #166534;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-light: #1e3a8a;
+      --border: #334155;
+      --accent-note: #451a03;
+      --accent-note-border: #d97706;
+      --accent-note-text: #fef3c7;
+      --accent-advantage: #064e3b;
+      --accent-advantage-border: #22c55e;
+      --accent-advantage-text: #dcfce7;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 20px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Header & Controls */
+    header {
+      margin-bottom: 24px;
+      text-align: center;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 2.25rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--card-bg);
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--primary);
+    }
+
+    .theme-btn {
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--card-bg);
+      color: var(--text-main);
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.2s;
+    }
+
+    .theme-btn:hover {
+      background-color: var(--primary-light);
+    }
+
+    /* Main Overview Card */
+    .overview-card {
+      background-color: var(--card-bg);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Device Cards */
+    .device-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s;
+    }
+
+    .device-card h2 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .section-block {
+      margin-top: 12px;
+    }
+
+    .section-title {
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+      display: inline-block;
+    }
+
+    /* Highlight Boxes */
+    .note-box {
+      background-color: var(--accent-note);
+      border-left: 4px solid var(--accent-note-border);
+      color: var(--accent-note-text);
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+
+    .advantage-box {
+      background-color: var(--accent-advantage);
+      border-left: 4px solid var(--accent-advantage-border);
+      color: var(--accent-advantage-text);
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+
+    /* Sub-types styling */
+    .sub-types {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .sub-types {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .type-card {
+      background-color: var(--primary-light);
+      border-radius: 8px;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+    }
+
+    .type-card h4 {
+      margin-bottom: 6px;
+      color: var(--primary);
+    }
+
+    ul {
+      margin-left: 20px;
+      margin-top: 6px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Optical Input Devices</h1>
+    </header>
+
+    <div class="top-bar">
+      <input type="text" id="searchInput" class="search-box" placeholder="Search devices or concepts...">
+      <button id="themeToggle" class="theme-btn">🌙 Dark Mode</button>
+    </div>
+
+    <!-- Overview -->
+    <div class="overview-card">
+      <p><strong>Optical Input Devices</strong> use light as a source to read visual data (pictures, printed text, or hand-made marks) from a physical sheet of paper and convert it into a digital format that a computer can process.</p>
+    </div>
+
+    <!-- 1. Scanner -->
+    <div class="device-card">
+      <h2>1. Scanner</h2>
+      <p>A scanner reads physical documents or photos and saves them into the computer as digital image files without requiring you to manually re-type anything.</p>
+      
+      <div class="section-block">
+        <span class="section-title">How it works:</span> A beam of light scans the page and captures it as an image.
+      </div>
+
+   
+
+      <div class="section-block">
+        <span class="section-title">Two Main Types:</span>
+        <div class="sub-types">
+          <div class="type-card">
+            <h4>Hand-held Scanner</h4>
+            <p>Portable and moved manually across paper at a steady speed. Ideal for small items like price tags, labels, or small photos.</p>
+          </div>
+          <div class="type-card">
+            <h4>Flat-bed Scanner</h4>
+            <p>Resembles a small photocopier with a glass top. Offers high-quality scanning for full-page documents in a single pass.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. OCR -->
+    <div class="device-card">
+      <h2>2. Optical Character Recognition (OCR)</h2>
+      <p>While a regular scanner just takes a "photo" of text, OCR is a software technique that converts that photo into editable text (such as an ASCII text file that you can edit in Microsoft Word).</p>
+      
+      <div class="section-block">
+        <span class="section-title">How it works:</span> The scanner captures the document as a grid of dots. The OCR software analyzes the light and dark areas, recognizes character shapes (letters/numbers), and converts them into actual editable computer characters.
+      </div>
+
+      <div class="section-block">
+        <span class="section-title">Common Uses:</span>
+        <ul>
+          <li>Processing postal zip codes</li>
+          <li>Passenger tickets</li>
+          <li>Freight bills</li>
+          <li>Security forms</li>
+          <li>Vehicle registration numbers</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 3. MICR -->
+    <div class="device-card">
+      <h2>3. Magnetic Ink Character Recognition (MICR)</h2>
+      <p>MICR is a specialized technology used primarily by banks to read and process high volumes of cheques automatically and securely.</p>
+      
+      <div class="section-block">
+        <span class="section-title">How it works:</span> Characters at the bottom of a cheque are printed using special magnetic ink containing iron particles. When passed through an MICR reader, a magnetic field detects these magnetized numbers (representing bank codes, branch numbers, and cheque numbers).
+      </div>
+
+      <div class="advantage-box">
+        <strong>Key Advantage:</strong> It is extremely fast and much harder to forge or misread compared to standard OCR text.
+      </div>
+    </div>
+
+    <!-- 4. OMR -->
+    <div class="device-card">
+      <h2>4. Optical Mark Recognition (OMR)</h2>
+      <p>OMR is a technology designed to detect pre-marked responses on a paper sheet, such as shaded bubbles or checkboxes.</p>
+      
+      <div class="section-block">
+        <span class="section-title">How it works:</span> An OMR reader shines a light beam onto the paper. Shaded pencil/pen marks reflect light differently than blank paper. The reader detects these dark spots based on their exact coordinates on the sheet.
+      </div>
+
+      <div class="section-block">
+        <span class="section-title">Common Uses:</span>
+        <ul>
+          <li>Multiple-choice objective exams (answer sheets)</li>
+          <li>Questionnaires</li>
+          <li>Surveys</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 5. Barcode Reader -->
+    <div class="device-card">
+      <h2>5. Barcode Reader</h2>
+      <p>A barcode reader is an optical scanner designed to read barcodes. Barcode is made up of vertical black-and-white lines of varying thickness seen on product packaging.</p>
+      
+      <div class="section-block">
+        <span class="section-title">How it works:</span> It projects a light beam over the pattern. The white spaces reflect light back while black lines absorb it. The reader measures the light reflection to decipher the unique code (product code, price, or ISBN number).
+      </div>
+
+      <div class="section-block">
+        <span class="section-title">Common Uses:</span>
+        <ul>
+          <li>Supermarket checkout counters</li>
+          <li>Retail stores for inventory control</li>
+          <li>Library management (ISBN tracking on books)</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Theme Switcher Logic
+    const themeBtn = document.getElementById('themeToggle');
+    let isDark = false;
+
+    themeBtn.addEventListener('click', () => {
+      isDark = !isDark;
+      if (isDark) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        themeBtn.textContent = '☀️ Light Mode';
+      } else {
+        document.documentElement.setAttribute('data-theme', 'light');
+        themeBtn.textContent = '🌙 Dark Mode';
+      }
+    });
+
+    // Search Filter Logic
+    const searchInput = document.getElementById('searchInput');
+    const cards = document.querySelectorAll('.device-card');
+
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase().trim();
+
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        if (text.includes(query)) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
