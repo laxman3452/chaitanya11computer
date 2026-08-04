@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hard Copy Output Devices & Printers</title>
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --accent: #e0e7ff;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --table-header-bg: #f1f5f9;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #3b82f6;
+            --primary-hover: #60a5fa;
+            --accent: #1e3a8a;
+            --border-color: #334155;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+            --table-header-bg: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .theme-toggle-btn {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+        }
+
+        .theme-toggle-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        h3 {
+            font-size: 1.15rem;
+            margin: 1rem 0 0.5rem 0;
+        }
+
+        p {
+            margin-bottom: 0.75rem;
+            color: var(--text-main);
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.4rem;
+        }
+
+        li::before {
+            content: "•";
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+            position: absolute;
+            left: 0.4rem;
+            top: -0.1rem;
+        }
+
+        .highlight-box {
+            background-color: var(--accent);
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1rem 0;
+            font-style: italic;
+        }
+
+        /* Table Styling */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--table-header-bg);
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: rgba(0, 0, 0, 0.02);
+        }
+
+        [data-theme="dark"] tr:nth-child(even) {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--primary);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Hard Copy Output Devices</h1>
+            <button class="theme-toggle-btn" id="themeToggle">Toggle Dark Mode</button>
+        </header>
+
+        <!-- Section 1 -->
+        <section class="card">
+            <h2>1. What is Hard Copy Output?</h2>
+            <p><strong>Hard Copy:</strong> Physical output that you can hold in your hands (like a printed paper or report). You don't need a computer or screen to read it once it's printed.</p>
+            <p><strong>Hard Copy Devices:</strong> Equipment used to create hard copies (e.g., Printers and Plotters).</p>
+            
+            <div class="highlight-box">
+                <strong>What determines Print Quality?</strong><br>
+                Print clarity is measured in <span class="badge">DPI</span> (Dots Per Inch).<br>
+                <em>Higher DPI = More dots squeezed into an inch = Sharper and clearer text/pictures.</em>
+            </div>
+        </section>
+
+        <!-- Section 2: Impact Printers -->
+        <section class="card">
+            <h2>2. Types of Printers</h2>
+            
+            <h3>A. Impact Printers (Physical Contact)</h3>
+            <p>Think of these like typewriters. They use tiny mechanical pins or hammers that physically hit (impact) an ink ribbon onto paper.</p>
+            
+            <p><strong>Key Characteristics:</strong></p>
+            <ul>
+                <li><strong>Loud & Slow:</strong> Makes a stamping/buzzing noise.</li>
+                <li><strong>Low Graphic Quality:</strong> Great for plain text, bad for detailed images.</li>
+                <li><strong>Duplicate Copies:</strong> Can print multiple copies at once using carbon paper underneath.</li>
+                <li><strong>Low Operating Cost:</strong> Very cheap ink ribbons.</li>
+            </ul>
+
+            <p><strong>Example – Dot Matrix Printer:</strong></p>
+            <p>Uses a head containing tiny pins that push out in patterns to form letters out of dots. Commonly used in banks, billing counters, and receipt printing where fast, cheap text printing is needed.</p>
+        </section>
+
+        <!-- Section 2: Non-Impact Printers -->
+        <section class="card">
+            <h3>B. Non-Impact Printers (No Physical Hitting)</h3>
+            <p>No physical striking involved. They use liquid spray, light beams (lasers), or heat to place ink onto paper smoothly.</p>
+            
+            <p><strong>Key Characteristics:</strong></p>
+            <ul>
+                <li><strong>Quiet & Fast:</strong> Prints smoothly without noisy hammering.</li>
+                <li><strong>High Quality:</strong> Creates sharp text and vibrant color photos.</li>
+                <li><strong>Single Copies:</strong> Cannot make carbon duplicates in one pass.</li>
+                <li><strong>Higher Cost:</strong> Expensive machines and replacement cartridges.</li>
+            </ul>
+
+            <p><strong>Main Types:</strong></p>
+            <ul>
+                <li>
+                    <strong>Inkjet Printer:</strong><br>
+                    <em>How it works:</em> Sprays microscopic droplets of liquid ink through tiny nozzles onto paper.<br>
+                    <em>Best for:</em> High-quality color photos and home/small office use.
+                </li>
+                <li style="margin-top: 0.5rem;">
+                    <strong>Laser Printer:</strong><br>
+                    <em>How it works:</em> Uses a laser beam to create a static electricity pattern on a drum, which attracts fine powdered ink (toner) and seals it onto paper using heat.<br>
+                    <em>Best for:</em> High-speed, heavy-volume office printing.
+                </li>
+            </ul>
+        </section>
+
+        <!-- Section 3: Comparison -->
+        <section class="card">
+            <h2>3. Quick Comparison: Impact vs. Non-Impact</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Impact Printers</th>
+                            <th>Non-Impact Printers</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Printing Method</strong></td>
+                            <td>Physical hammering against ribbon</td>
+                            <td>Laser, heat, or ink spray (no hitting)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Speed</strong></td>
+                            <td>Slow</td>
+                            <td>Fast</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Noise</strong></td>
+                            <td>Very noisy</td>
+                            <td>Quiet / Silent</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Graphics Quality</strong></td>
+                            <td>Poor</td>
+                            <td>High / Photo-quality</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Carbon Copies</strong></td>
+                            <td>Yes (can make duplicates)</td>
+                            <td>No</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cost Per Page</strong></td>
+                            <td>Very low</td>
+                            <td>Higher</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Examples</strong></td>
+                            <td>Dot Matrix, Daisy Wheel</td>
+                            <td>Inkjet, Laser, Thermal</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const themeToggleBtn = document.getElementById('themeToggle');
+        
+        // Check local storage or system preference
+        const currentTheme = localStorage.getItem('theme') || 
+            (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+        if (currentTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            let theme = document.documentElement.getAttribute('data-theme');
+            if (theme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+    </script>
+</body>
+</html>
