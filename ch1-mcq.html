@@ -453,75 +453,288 @@
 
     <script>
         // Quiz Data - 66 Transcribed Questions with Explanations
-        const questionsData = [
-            { id: 1, q: "A light sensitive device that convert text, drawing or other images into digital form is", options: ["a. Barcode reader", "b. MICR", "c. Scanner", "d. Touch pad"], correct: 2, note: "A scanner uses optical sensors to digitize physical images, text, or drawings." },
-            { id: 2, q: "Basic architecture of computer was developed by", options: ["a. John Von Neumann", "b. Charles Babbage", "c. Blaise Pascal", "d. None of the above"], correct: 0, note: "John Von Neumann introduced the stored-program computer architecture in 1945." },
-            { id: 3, q: "First generation computer is based on ____ technology.", options: ["a. Vacuum Tube", "b. Transistor", "c. LSI", "d. VLSI"], correct: 0, note: "First-generation computers (1940s-1950s) relied on vacuum tubes for circuitry." },
-            { id: 4, q: "Keyboard and monitor were introduced in which generation computer?", options: ["a. First", "b. Second", "c. Third", "d. Fourth"], correct: 2, note: "Third-generation computers replaced punch cards with keyboards and monitors." },
-            { id: 5, q: "1 KB is ____.", options: ["a. 1024 bits", "b. 1024 Bytes", "c. 2¹⁰ Bytes", "d. Both b and c"], correct: 3, note: "1 Kilobyte = 1024 Bytes = 2¹⁰ Bytes." },
-            { id: 6, q: "Fifth generation computer is based on", options: ["a. Artificial Intelligence", "b. Programming Intelligence", "c. VLSI", "d. All of the above"], correct: 0, note: "Fifth-generation computing focuses on Artificial Intelligence (AI) and natural language processing." },
-            { id: 7, q: "Second generation computer is based on", options: ["a. Vacuum Tube", "b. Transistor", "c. SSI", "d. VLSI"], correct: 1, note: "Transistors replaced bulky vacuum tubes in second-generation computers." },
-            { id: 8, q: "Which one is not a characteristics of computer?", options: ["a. Versatile", "b. Diligence", "c. Volatile", "d. Automation"], correct: 2, note: "Volatility is a characteristic of RAM memory, not a core characteristic of computers (which include speed, accuracy, diligence, versatility, and automation)." },
-            { id: 9, q: "1 Byte is ______.", options: ["a. 2 nibbles", "b. 8 bits", "c. 1024 bits", "d. Both a and b"], correct: 3, note: "1 Byte = 8 bits = 2 nibbles (since 1 nibble = 4 bits)." },
-            { id: 10, q: "What is the main difference between a mainframe and a super computer?", options: ["a. Super computer is much larger than mainframe computers", "b. Super computers are much smaller than mainframe computers", "c. Supercomputers are focused to execute few programs as fast as possible while mainframe uses its power to execute as many programs concurrently", "d. Supercomputers are focused to execute as many programs as possible while mainframe uses its power to execute few programs as fast as possible."], correct: 2, note: "Supercomputers excel at maximum speed for complex computational tasks; Mainframes excel at concurrent transaction processing." },
-            { id: 11, q: "Desktop and personal computer are also known as ______.", options: ["a. Super computer", "b. Quantum computer", "c. Mini computer", "d. Micro computer"], correct: 3, note: "Personal computers use microprocessors, making them microcomputers." },
-            { id: 12, q: "Which of the following uses handheld operating system?", options: ["a. Laptop", "b. PDA", "c. Mainframe", "d. Super computer"], correct: 1, note: "PDAs (Personal Digital Assistants) operate on handheld/mobile operating systems." },
-            { id: 13, q: "PDA stands for", options: ["a. Personal digital applications", "b. Personal digital assistants", "c. Private digital applications", "d. Private digital assistants"], correct: 1, note: "PDA stands for Personal Digital Assistant." },
-            { id: 14, q: "Non-portable general purpose microcomputer is", options: ["a. Workstation", "b. Personal computer", "c. Laptop", "d. All of the above"], correct: 1, note: "Standard Desktop PCs are general-purpose microcomputers designed for stationary use." },
-            { id: 15, q: "Microsecond is __________.", options: ["a. Thousandth of a second", "b. Million of a second", "c. Billionth of a second", "d. None of the above"], correct: 1, note: "1 microsecond = 1/1,000,000 of a second (10⁻⁶ s)." },
-            { id: 16, q: "Cray Titan is a __________.", options: ["a. Mini computer", "b. Micro computer", "c. Mainframe", "d. Super computer"], correct: 3, note: "Titan is a famous supercomputer built by Cray at Oak Ridge National Laboratory." },
-            { id: 17, q: "IBM S/390 is a __________.", options: ["a. Mini computer", "b. Micro computer", "c. Mainframe", "d. Super computer"], correct: 2, note: "The IBM System/390 is a well-known mainframe computer series." },
-            { id: 18, q: "First general purpose computer is __________.", options: ["a. MARK-I", "b. ENIAC", "c. IBM132", "d. Apple II"], correct: 1, note: "ENIAC was the first operational general-purpose electronic digital computer." },
-            { id: 19, q: "Who invented IC?", options: ["a. Jack Kilby", "b. John Von Neumann", "c. Thomas Watson", "d. Kim Philby"], correct: 0, note: "Jack Kilby (along with Robert Noyce) invented the Integrated Circuit (IC) in 1958." },
-            { id: 20, q: "Fifth generation computer is capable of __________", options: ["a. Language translation", "b. Language processing", "c. Decision making", "d. All of the above"], correct: 3, note: "AI-driven 5th generation systems handle natural language, translation, and expert decision-making." },
-            { id: 21, q: "First PC was introduced by __________.", options: ["a. IBM", "b. Apple", "c. Commodore", "d. None of the above"], correct: 0, note: "IBM launched the IBM PC (Model 5150) in 1981, popularizing the personal computer standard." },
-            { id: 22, q: "Who developed Analytical engine?", options: ["a. Gottfried Von Leibniz", "b. Charles Babbage", "c. Herman Hollerith", "d. Joseph Marie Jacquard"], correct: 1, note: "Charles Babbage designed the mechanical Analytical Engine in 1837." },
-            { id: 23, q: "One nano second is __________.", options: ["a. 10⁻³ seconds", "b. 10⁻⁶ seconds", "c. 10⁻⁹ seconds", "d. 10⁻¹² seconds"], correct: 2, note: "1 nanosecond = 10⁻⁹ seconds (one billionth of a second)." },
-            { id: 24, q: "Characteristics of mobile computing is __________", options: ["a. Mobile hardware", "b. Mobile Software", "c. Mobile communication", "d. All of the above"], correct: 3, note: "Mobile computing integrates mobile devices (hardware), specialized OS/apps (software), and wireless networks." },
-            { id: 25, q: "__________ is called the brain of computer.", options: ["a. Main memory", "b. CPU", "c. Cache memory", "d. Hard disk"], correct: 1, note: "The CPU (Central Processing Unit) performs instructions and controls overall operations." },
-            { id: 26, q: "Part of the CPU responsible for fetching and decoding instruction is __________", options: ["a. CU", "b. ALU", "c. Register", "d. None of the above"], correct: 0, note: "The Control Unit (CU) fetches, decodes, and manages the execution of program instructions." },
-            { id: 27, q: "Which of the following memory must be refreshed many times per second?", options: ["a. Static RAM", "b. ROM", "c. Dynamic RAM", "d. All of the above"], correct: 2, note: "DRAM uses tiny capacitors that leak charge and must be constantly refreshed." },
-            { id: 28, q: "Which of the following non-volatile memory can be written only once?", options: ["a. RAM", "b. ROM", "c. PROM", "d. All of the above"], correct: 2, note: "Programmable Read-Only Memory (PROM) can be written/programmed only once." },
-            { id: 29, q: "Small amount of memory normally located between CPU and Main memory is __________", options: ["a. Register", "b. Cache memory", "c. Hard disk", "d. CD"], correct: 1, note: "Cache memory bridges the speed gap between high-speed CPU registers and RAM." },
-            { id: 30, q: "__________ is used as cache memory in computer.", options: ["a. SRAM", "b. DRAM", "c. PROM", "d. FLASH"], correct: 0, note: "Static RAM (SRAM) is faster than DRAM and is used for CPU cache memory." },
-            { id: 31, q: "Storage with only one long spiral track is __________", options: ["a. Magnetic tape", "b. Magnetic disk", "c. Optical Disc", "d. None of the above"], correct: 2, note: "Optical discs (CDs/DVDs/BDs) store data along a single continuous spiral track." },
-            { id: 32, q: "Optical disc that uses red rays for reading or writing is __________.", options: ["a. CD", "b. DVD", "c. BD", "d. None of the above"], correct: 1, note: "DVDs utilize a 650nm red laser beam to read and write data." },
-            { id: 33, q: "Optical disc designed to store entire HD movies is __________", options: ["a. CD", "b. DVD", "c. BD", "d. All of the above"], correct: 2, note: "Blu-ray Discs (BD) feature large storage capacities (25GB+) suitable for High Definition (HD) movies." },
-            { id: 34, q: "Which chip use UV rays for erasing?", options: ["a. RAM", "b. PROM", "c. EPROM", "d. EEPROM"], correct: 2, note: "EPROM (Erasable Programmable ROM) is erased by exposure to strong ultraviolet (UV) light." },
-            { id: 35, q: "Which is not a computer bus?", options: ["a. Address", "b. Data", "c. Memory", "d. Control"], correct: 2, note: "The three standard system buses are Data Bus, Address Bus, and Control Bus." },
-            { id: 36, q: "Group of wire that connects the different components of computer and used for communication between them is __________.", options: ["a. Cable", "b. Bus", "c. Wire", "d. All of the above"], correct: 1, note: "A Bus is a group of physical conductive lines used for internal data transmission." },
-            { id: 37, q: "Which of the following is not a valid size of a floppy disk?", options: ["a. 3.5\"", "b. 5.25\"", "c. 2.5\"", "d. 8\""], correct: 2, note: "Standard historical floppy sizes were 8-inch, 5.25-inch, and 3.5-inch. 2.5-inch is not a standard floppy size." },
-            { id: 38, q: "Which is a semiconductor memory?", options: ["a. SRAM", "b. DRAM", "c. Bubble", "d. Both a and b"], correct: 3, note: "Both SRAM and DRAM are semiconductor-based computer memories." },
-            { id: 39, q: "Program stored in ROM is called __________", options: ["a. Firmware", "b. Software", "c. Freeware", "d. None of the above"], correct: 0, note: "Software permanently stored in non-volatile ROM chips is known as Firmware." },
-            { id: 40, q: "Storage that user light rays for reading/writing is __________", options: ["a. CD", "b. DVD", "c. BD", "d. All of the above"], correct: 3, note: "CDs, DVDs, and Blu-ray Discs all use laser light for reading and writing data." },
-            { id: 41, q: "Which one is sequential access storage", options: ["a. Magnetic tape", "b. Magnetic disk", "c. Optical disc", "d. None of the above"], correct: 0, note: "Magnetic tapes store and retrieve data sequentially from start to end." },
-            { id: 42, q: "Normal DVD can store __________ of data", options: ["a. 4.7 GB", "b. 8.5 GB", "c. 17 GB", "d. All of the above"], correct: 0, note: "A standard single-sided, single-layer DVD has a capacity of 4.7 GB." },
-            { id: 43, q: "__________ is called internal cache.", options: ["a. L1 cache", "b. L2 cache", "c. L3 cache", "d. L4 cache"], correct: 0, note: "L1 cache is built directly onto the primary CPU core chip, making it internal cache." },
-            { id: 44, q: "Scanner is __________ device.", options: ["a. storage", "b. Input", "c. output", "d. Processing"], correct: 1, note: "A scanner feeds visual images into the computer as digital input." },
-            { id: 45, q: "Which of the following indicates the location of the display screen?", options: ["a. Scroll bar", "b. Cursor", "c. Light pen", "d. Trackball"], correct: 1, note: "The cursor marks the active position where input operations occur on screen." },
-            { id: 46, q: "Which input device is used to read the information printed on Cheque?", options: ["a. OCR", "b. MICR", "c. OMR", "d. BCR"], correct: 1, note: "MICR (Magnetic Ink Character Recognition) reads magnetic ink numbers on bank cheques." },
-            { id: 47, q: "__________ used while checking the answer sheet of MCQ.", options: ["a. OCR", "b. MICR", "c. OMR", "d. BCR"], correct: 2, note: "Optical Mark Reader (OMR) detects dark marks made on multiple-choice sheets." },
-            { id: 48, q: "__________ is a common device for playing computer game.", options: ["a. Mouse", "b. Trackball", "c. Joy stick", "d. Touch screen"], correct: 2, note: "Joysticks are handheld directional input controllers popular for gaming." },
-            { id: 49, q: "Touch screen is __________ device.", options: ["a. Input", "b. Output", "c. Memory", "d. Processing"], correct: 0, note: "Touchscreen displays capture finger touches as direct user input." },
-            { id: 50, q: "__________ is a softcopy output device.", options: ["a. Speaker", "b. Printer", "c. Plotter", "d. All of the above"], correct: 0, note: "Speakers generate audio (softcopy output), whereas printers generate paper output (hardcopy)." },
-            { id: 51, q: "__________ is not a hardcopy output device.", options: ["a. Printer", "b. Plotter", "c. Monitor", "d. None of the above"], correct: 2, note: "Monitors display electronic visual output (softcopy), not physical paper prints." },
-            { id: 52, q: "A light sensitive device that converts drawing, printed text or other image into digital form is", options: ["a. Keyboard", "b. Plotter", "c. Scanner", "d. OMR"], correct: 2, note: "A scanner converts physical drawings/text into digital images using light sensors." },
-            { id: 53, q: "Laser printers belong to", options: ["a. line printer", "b. page printer", "c. band printer", "d. dot matrix printer"], correct: 1, note: "Laser printers process and render an entire page at a time (Page Printers)." },
-            { id: 54, q: "Speed of Dot Matrix Printer is measured in __________.", options: ["a. Dpi", "b. cps", "c. lpm", "d. ppm"], correct: 1, note: "Dot Matrix printer speed is rated in CPS (Characters Per Second)." },
-            { id: 55, q: "Which of the following groups consists of only input devices?", options: ["a. Mouse, Keyboard, Monitor", "b. Mouse, Keyboard, Printer", "c. Mouse, Keyboard, Plotter", "d. Mouse, Keyboard, Scanner"], correct: 3, note: "Mouse, Keyboard, and Scanner are all strictly input hardware devices." },
-            { id: 56, q: "Digital camera is __________ device.", options: ["a. Processing", "b. Input", "c. Memory", "d. Output"], correct: 1, note: "Digital cameras capture optical data and send it as input into a computer system." },
-            { id: 57, q: "The OCR recognizes the ______ of the characters with the help of light source.", options: ["a. Size", "b. shape", "c. colour", "d. used ink"], correct: 1, note: "Optical Character Recognition (OCR) analyzes the physical visual shape of written letters." },
-            { id: 58, q: "Output device used to print high quality output of engineering design is", options: ["a. Laser printer", "b. Plotter", "c. Inkjet printer", "d. All of the above"], correct: 1, note: "Plotters produce large-scale vector drawings essential for architectural and engineering plans." },
-            { id: 59, q: "Which of the following are the two types of monitors?", options: ["a. LCD and DVD", "b. CRT and LCD", "c. CRT and DVD", "d. DVD and VCD"], correct: 1, note: "Cathode Ray Tube (CRT) and Liquid Crystal Display (LCD) are standard monitor technologies." },
-            { id: 60, q: "This peripheral device is mostly used in financial institutions to process a large number of cheques by recognizing the magnetic encoding number printed at the bottom of the cheque?", options: ["a. OCR", "b. MICR", "c. OMR", "d. Bar code reader"], correct: 1, note: "MICR readers process the special magnetic ink numbers printed on bank cheques." },
-            { id: 61, q: "Which of the following memory unit is the first to get active when the computer is turned on?", options: ["a. Main memory", "b. BIOS chip", "c. Cache memory", "d. Secondary memory"], correct: 1, note: "The BIOS (Basic Input/Output System) chip executes first to initiate POST and system boot." },
-            { id: 62, q: "FireWire is another name for ________ interface", options: ["a. USB", "b. MIDI", "c. IEEE 1394", "d. Parallel"], correct: 2, note: "FireWire is the brand name for the IEEE 1394 high-speed serial bus interface." },
-            { id: 63, q: "USB standard allows ______ devices to be connected to the bus via a single port.", options: ["a. 1", "b. 63", "c. 127", "d. 255"], correct: 2, note: "A single USB host controller can support up to 127 daisy-chained peripheral devices." },
-            { id: 64, q: "Data transfer rate of USB 2.0 is ________.", options: ["a. 400 Mbps", "b. 450 Mbps", "c. 480 Mbps", "d. 480 MBps"], correct: 2, note: "High-Speed USB 2.0 supports data transfer speeds of up to 480 Mbps (Megabits per second)." },
-            { id: 65, q: "Which bus is bidirectional bus?", options: ["a. Address bus", "b. Data bus", "c. Control bus", "d. All of the above"], correct: 1, note: "The Data Bus transfers data bidirectionally between the CPU, RAM, and external peripherals." },
-            { id: 66, q: "______ may be built directly into a CPU or placed into mother board.", options: ["a. RAM", "b. ROM", "c. Cache memory", "d. EEPROM"], correct: 2, note: "Cache memory (L1/L2/L3) can reside on the CPU die or motherboard modules." }
-        ];
-
+       const questionsData = [
+  {
+    id: 1,
+    q: "A light sensitive device that convert text, drawing or other images into digital form is",
+    options: ["a. Barcode reader", "b. MICR", "c. Scanner", "d. Touch pad"],
+    correct: 2,
+    note: "A scanner uses optical sensors to digitize physical images, text, or drawings."
+  },
+  {
+    id: 2,
+    q: "First generation computer is based on ____ technology.",
+    options: ["a. Vacuum Tube", "b. Transistor", "c. LSI", "d. VLSI"],
+    correct: 0,
+    note: "First-generation computers (1940s-1950s) relied on vacuum tubes for circuitry."
+  },
+  {
+    id: 3,
+    q: "Keyboard and monitor were introduced in which generation computer?",
+    options: ["a. First", "b. Second", "c. Third", "d. Fourth"],
+    correct: 2,
+    note: "Third-generation computers replaced punch cards with keyboards and monitors."
+  },
+  {
+    id: 4,
+    q: "1 KB is ____.",
+    options: ["a. 1024 bits", "b. 1024 Bytes", "c. 2¹⁰ Bytes", "d. Both b and c"],
+    correct: 3,
+    note: "1 Kilobyte = 1024 Bytes = 2¹⁰ Bytes."
+  },
+  {
+    id: 5,
+    q: "Fifth generation computer is based on",
+    options: ["a. Artificial Intelligence", "b. Programming Intelligence", "c. VLSI", "d. All of the above"],
+    correct: 0,
+    note: "Fifth-generation computing focuses on Artificial Intelligence (AI) and natural language processing."
+  },
+  {
+    id: 6,
+    q: "Second generation computer is based on",
+    options: ["a. Vacuum Tube", "b. Transistor", "c. SSI", "d. VLSI"],
+    correct: 1,
+    note: "Transistors replaced bulky vacuum tubes in second-generation computers."
+  },
+  {
+    id: 7,
+    q: "Which one is not a characteristics of computer?",
+    options: ["a. Versatile", "b. Diligence", "c. Volatile", "d. Automation"],
+    correct: 2,
+    note: "Volatility is a characteristic of RAM memory, not a core characteristic of computers (which include speed, accuracy, diligence, versatility, and automation)."
+  },
+  {
+    id: 8,
+    q: "1 Byte is ______.",
+    options: ["a. 2 nibbles", "b. 8 bits", "c. 1024 bits", "d. Both a and b"],
+    correct: 3,
+    note: "1 Byte = 8 bits = 2 nibbles (since 1 nibble = 4 bits)."
+  },
+  {
+    id: 9,
+    q: "Desktop and personal computer are also known as ______.",
+    options: ["a. Super computer", "b. Quantum computer", "c. Mini computer", "d. Micro computer"],
+    correct: 3,
+    note: "Personal computers use microprocessors, making them microcomputers."
+  },
+  {
+    id: 10,
+    q: "Which of the following uses handheld operating system?",
+    options: ["a. Laptop", "b. PDA", "c. Mainframe", "d. Super computer"],
+    correct: 1,
+    note: "PDAs (Personal Digital Assistants) operate on handheld/mobile operating systems."
+  },
+  {
+    id: 11,
+    q: "PDA stands for",
+    options: ["a. Personal digital applications", "b. Personal digital assistants", "c. Private digital applications", "d. Private digital assistants"],
+    correct: 1,
+    note: "PDA stands for Personal Digital Assistant."
+  },
+  {
+    id: 12,
+    q: "Non-portable general purpose microcomputer is",
+    options: ["a. Workstation", "b. Personal computer", "c. Laptop", "d. All of the above"],
+    correct: 1,
+    note: "Standard Desktop PCs are general-purpose microcomputers designed for stationary use."
+  },
+  {
+    id: 13,
+    q: "Fifth generation computer is capable of __________",
+    options: ["a. Language translation", "b. Language processing", "c. Decision making", "d. All of the above"],
+    correct: 3,
+    note: "AI-driven 5th generation systems handle natural language, translation, and expert decision-making."
+  },
+  {
+    id: 14,
+    q: "__________ is called the brain of computer.",
+    options: ["a. Main memory", "b. CPU", "c. Cache memory", "d. Hard disk"],
+    correct: 1,
+    note: "The CPU (Central Processing Unit) performs instructions and controls overall operations."
+  },
+  {
+    id: 15,
+    q: "Part of the CPU responsible for fetching and decoding instruction is __________",
+    options: ["a. CU", "b. ALU", "c. Register", "d. None of the above"],
+    correct: 0,
+    note: "The Control Unit (CU) fetches, decodes, and manages the execution of program instructions."
+  },
+  {
+    id: 16,
+    q: "Which of the following non-volatile memory can be written only once?",
+    options: ["a. RAM", "b. ROM", "c. PROM", "d. All of the above"],
+    correct: 2,
+    note: "Programmable Read-Only Memory (PROM) can be written/programmed only once."
+  },
+  {
+    id: 17,
+    q: "Small amount of memory normally located between CPU and Main memory is __________",
+    options: ["a. Register", "b. Cache memory", "c. Hard disk", "d. CD"],
+    correct: 1,
+    note: "Cache memory bridges the speed gap between high-speed CPU registers and RAM."
+  },
+  {
+    id: 18,
+    q: "Which chip use UV rays for erasing?",
+    options: ["a. RAM", "b. PROM", "c. EPROM", "d. EEPROM"],
+    correct: 2,
+    note: "EPROM (Erasable Programmable ROM) is erased by exposure to strong ultraviolet (UV) light."
+  },
+  {
+    id: 19,
+    q: "Which is not a computer bus?",
+    options: ["a. Address", "b. Data", "c. Memory", "d. Control"],
+    correct: 2,
+    note: "The three standard system buses are Data Bus, Address Bus, and Control Bus."
+  },
+  {
+    id: 20,
+    q: "Group of wire that connects the different components of computer and used for communication between them is __________.",
+    options: ["a. Cable", "b. Bus", "c. Wire", "d. All of the above"],
+    correct: 1,
+    note: "A Bus is a group of physical conductive lines used for internal data transmission."
+  },
+  {
+    id: 21,
+    q: "Program stored in ROM is called __________",
+    options: ["a. Firmware", "b. Software", "c. Freeware", "d. None of the above"],
+    correct: 0,
+    note: "Software permanently stored in non-volatile ROM chips is known as Firmware."
+  },
+  {
+    id: 22,
+    q: "Storage that user light rays for reading/writing is __________",
+    options: ["a. CD", "b. DVD", "c. BD", "d. All of the above"],
+    correct: 3,
+    note: "CDs, DVDs, and Blu-ray Discs all use laser light for reading and writing data."
+  },
+  {
+    id: 23,
+    q: "__________ is called internal cache.",
+    options: ["a. L1 cache", "b. L2 cache", "c. L3 cache", "d. L4 cache"],
+    correct: 0,
+    note: "L1 cache is built directly onto the primary CPU core chip, making it internal cache."
+  },
+  {
+    id: 24,
+    q: "Scanner is __________ device.",
+    options: ["a. storage", "b. Input", "c. output", "d. Processing"],
+    correct: 1,
+    note: "A scanner feeds visual images into the computer as digital input."
+  },
+  {
+    id: 25,
+    q: "Which of the following indicates the location of the display screen?",
+    options: ["a. Scroll bar", "b. Cursor", "c. Light pen", "d. Trackball"],
+    correct: 1,
+    note: "The cursor marks the active position where input operations occur on screen."
+  },
+  {
+    id: 26,
+    q: "Which input device is used to read the information printed on Cheque?",
+    options: ["a. OCR", "b. MICR", "c. OMR", "d. BCR"],
+    correct: 1,
+    note: "MICR (Magnetic Ink Character Recognition) reads magnetic ink numbers on bank cheques."
+  },
+  {
+    id: 27,
+    q: "__________ used while checking the answer sheet of MCQ.",
+    options: ["a. OCR", "b. MICR", "c. OMR", "d. BCR"],
+    correct: 2,
+    note: "Optical Mark Reader (OMR) detects dark marks made on multiple-choice sheets."
+  },
+  {
+    id: 28,
+    q: "__________ is a common device for playing computer game.",
+    options: ["a. Mouse", "b. Trackball", "c. Joy stick", "d. Touch screen"],
+    correct: 2,
+    note: "Joysticks are handheld directional input controllers popular for gaming."
+  },
+  {
+    id: 29,
+    q: "Touch screen is __________ device.",
+    options: ["a. Input", "b. Output", "c. Memory", "d. Processing"],
+    correct: 0,
+    note: "Touchscreen displays capture finger touches as direct user input."
+  },
+  {
+    id: 30,
+    q: "__________ is a softcopy output device.",
+    options: ["a. Speaker", "b. Printer", "c. Plotter", "d. All of the above"],
+    correct: 0,
+    note: "Speakers generate audio (softcopy output), whereas printers generate paper output (hardcopy)."
+  },
+  {
+    id: 31,
+    q: "__________ is not a hardcopy output device.",
+    options: ["a. Printer", "b. Plotter", "c. Monitor", "d. None of the above"],
+    correct: 2,
+    note: "Monitors display electronic visual output (softcopy), not physical paper prints."
+  },
+  {
+    id: 32,
+    q: "A light sensitive device that converts drawing, printed text or other image into digital form is",
+    options: ["a. Keyboard", "b. Plotter", "c. Scanner", "d. OMR"],
+    correct: 2,
+    note: "A scanner converts physical drawings/text into digital images using light sensors."
+  },
+  {
+    id: 33,
+    q: "Speed of Dot Matrix Printer is measured in __________.",
+    options: ["a. Dpi", "b. cps", "c. lpm", "d. ppm"],
+    correct: 1,
+    note: "Dot Matrix printer speed is rated in CPS (Characters Per Second)."
+  },
+  {
+    id: 34,
+    q: "The OCR recognizes the ______ of the characters with the help of light source.",
+    options: ["a. Size", "b. shape", "c. colour", "d. used ink"],
+    correct: 1,
+    note: "Optical Character Recognition (OCR) analyzes the physical visual shape of written letters."
+  },
+  {
+    id: 35,
+    q: "Output device used to print high quality output of engineering design is",
+    options: ["a. Laser printer", "b. Plotter", "c. Inkjet printer", "d. All of the above"],
+    correct: 1,
+    note: "Plotters produce large-scale vector drawings essential for architectural and engineering plans."
+  },
+  {
+    id: 36,
+    q: "Which of the following are the two types of monitors?",
+    options: ["a. LCD and DVD", "b. CRT and LCD", "c. CRT and DVD", "d. DVD and VCD"],
+    correct: 1,
+    note: "Cathode Ray Tube (CRT) and Liquid Crystal Display (LCD) are standard monitor technologies."
+  },
+  {
+    id: 37,
+    q: "This peripheral device is mostly used in financial institutions to process a large number of cheques by recognizing the magnetic encoding number printed at the bottom of the cheque?",
+    options: ["a. OCR", "b. MICR", "c. OMR", "d. Bar code reader"],
+    correct: 1,
+    note: "MICR readers process the special magnetic ink numbers printed on bank cheques."
+  },
+  {
+    id: 38,
+    q: "Which of the following memory unit is the first to get active when the computer is turned on?",
+    options: ["a. Main memory", "b. BIOS chip", "c. Cache memory", "d. Secondary memory"],
+    correct: 1,
+    note: "The BIOS (Basic Input/Output System) chip executes first to initiate POST and system boot."
+  },
+  {
+    id: 39,
+    q: "Which bus is bidirectional bus?",
+    options: ["a. Address bus", "b. Data bus", "c. Control bus", "d. All of the above"],
+    correct: 1,
+    note: "The Data Bus transfers data bidirectionally between the CPU, RAM, and external peripherals."
+  },
+  {
+    id: 40,
+    q: "______ may be built directly into a CPU or placed into mother board.",
+    options: ["a. RAM", "b. ROM", "c. Cache memory", "d. EEPROM"],
+    correct: 2,
+    note: "Cache memory (L1/L2/L3) can reside on the CPU die or motherboard modules."
+  }
+];
         // State variables
         let currentIdx = 0;
         let userAnswers = new Array(questionsData.length).fill(null);
