@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Number Systems & Logic Gates Quiz</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      --card-bg: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --correct: #10b981;
+      --correct-bg: rgba(16, 185, 129, 0.15);
+      --wrong: #ef4444;
+      --wrong-bg: rgba(239, 68, 68, 0.15);
+      --accent: #06b6d4;
+      --accent-bg: rgba(6, 182, 212, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .quiz-container {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 800px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .quiz-header {
+      padding: 24px 32px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.6);
+    }
+
+    .quiz-header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .progress-bar-container {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+
+    .quiz-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .quiz-body {
+      padding: 32px;
+      flex: 1;
+    }
+
+    .question-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 24px;
+      color: #f1f5f9;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .options-grid.svg-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .option-btn {
+      background: #0f172a;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      color: var(--text-main);
+      font-size: 1rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: rgba(79, 70, 229, 0.1);
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: rgba(79, 70, 229, 0.2);
+    }
+
+    .option-btn.correct {
+      border-color: var(--correct) !important;
+      background: var(--correct-bg) !important;
+      color: #6ee7b7;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--wrong) !important;
+      background: var(--wrong-bg) !important;
+      color: #fca5a5;
+    }
+
+    .option-prefix {
+      font-weight: 700;
+      color: var(--text-muted);
+      min-width: 24px;
+    }
+
+    .note-box {
+      margin-top: 20px;
+      padding: 16px;
+      background: var(--accent-bg);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      color: #e0f2fe;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .note-box strong {
+      color: var(--accent);
+    }
+
+    .quiz-footer {
+      padding: 20px 32px;
+      border-top: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.6);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      background: #334155;
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #475569;
+    }
+
+    .btn-reveal {
+      background: #0284c7;
+      color: white;
+    }
+
+    .btn-reveal:hover:not(:disabled) {
+      background: #0369a1;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Score Screen */
+    .score-container {
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .score-circle {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: var(--card-bg);
+      border: 6px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto 24px auto;
+      box-shadow: 0 0 20px rgba(79, 70, 229, 0.4);
+    }
+
+    .score-value {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .score-total {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .review-list {
+      margin-top: 30px;
+      text-align: left;
+      max-height: 400px;
+      overflow-y: auto;
+      padding-right: 8px;
+    }
+
+    .review-item {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .review-q {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .review-ans {
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    .review-note {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .gate-svg {
+      vertical-align: middle;
+      background: #1e293b;
+      padding: 4px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quiz-container">
+    <div class="quiz-header">
+      <h1>Number Systems & Logic Gates Quiz</h1>
+      <div class="quiz-stats">
+        <span id="question-count">Question 1 of 26</span>
+        <span id="score-counter">Score: 0</span>
+      </div>
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+    </div>
+
+    <div class="quiz-body" id="quiz-body">
+      <!-- Question Content Dynamic Rendering -->
+    </div>
+
+    <div class="quiz-footer" id="quiz-footer">
+      <button class="btn btn-secondary" id="prev-btn" onclick="prevQuestion()" disabled>Previous</button>
+      <button class="btn btn-reveal" id="reveal-btn" onclick="revealAnswer()">Reveal Answer & Note</button>
+      <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()">Next</button>
+    </div>
+  </div>
+
+  <script>
+    const svgGates = {
+      AND: `<svg viewBox="0 0 100 60" width="80" height="48" class="gate-svg"><path d="M 10 12 L 35 12 A 18 18 0 0 1 35 48 L 10 48 Z" fill="none" stroke="#f8fafc" stroke-width="3"/><line x1="0" y1="20" x2="10" y2="20" stroke="#f8fafc" stroke-width="3"/><line x1="0" y1="40" x2="10" y2="40" stroke="#f8fafc" stroke-width="3"/><line x1="53" y1="30" x2="70" y2="30" stroke="#f8fafc" stroke-width="3"/></svg>`,
+      OR: `<svg viewBox="0 0 100 60" width="80" height="48" class="gate-svg"><path d="M 10 12 Q 25 30 10 48 Q 40 48 60 30 Q 40 12 10 12 Z" fill="none" stroke="#f8fafc" stroke-width="3"/><line x1="0" y1="20" x2="15" y2="20" stroke="#f8fafc" stroke-width="3"/><line x1="0" y1="40" x2="15" y2="40" stroke="#f8fafc" stroke-width="3"/><line x1="60" y1="30" x2="75" y2="30" stroke="#f8fafc" stroke-width="3"/></svg>`,
+      NAND: `<svg viewBox="0 0 100 60" width="80" height="48" class="gate-svg"><path d="M 10 12 L 35 12 A 18 18 0 0 1 35 48 L 10 48 Z" fill="none" stroke="#f8fafc" stroke-width="3"/><circle cx="57" cy="30" r="4" fill="none" stroke="#f8fafc" stroke-width="3"/><line x1="0" y1="20" x2="10" y2="20" stroke="#f8fafc" stroke-width="3"/><line x1="0" y1="40" x2="10" y2="40" stroke="#f8fafc" stroke-width="3"/><line x1="61" y1="30" x2="75" y2="30" stroke="#f8fafc" stroke-width="3"/></svg>`,
+      NOR: `<svg viewBox="0 0 100 60" width="80" height="48" class="gate-svg"><path d="M 10 12 Q 25 30 10 48 Q 40 48 60 30 Q 40 12 10 12 Z" fill="none" stroke="#f8fafc" stroke-width="3"/><circle cx="64" cy="30" r="4" fill="none" stroke="#f8fafc" stroke-width="3"/><line x1="0" y1="20" x2="15" y2="20" stroke="#f8fafc" stroke-width="3"/><line x1="0" y1="40" x2="15" y2="40" stroke="#f8fafc" stroke-width="3"/><line x1="68" y1="30" x2="82" y2="30" stroke="#f8fafc" stroke-width="3"/></svg>`,
+      XOR: `<svg viewBox="0 0 100 60" width="80" height="48" class="gate-svg"><path d="M 18 12 Q 33 30 18 48 Q 48 48 68 30 Q 48 12 18 12 Z" fill="none" stroke="#f8fafc" stroke-width="3"/><path d="M 10 12 Q 25 30 10 48" fill="none" stroke="#f8fafc" stroke-width="3"/><line x1="0" y1="20" x2="14" y2="20" stroke="#f8fafc" stroke-width="3"/><line x1="0" y1="40" x2="14" y2="40" stroke="#f8fafc" stroke-width="3"/><line x1="68" y1="30" x2="82" y2="30" stroke="#f8fafc" stroke-width="3"/></svg>`,
+      XNOR: `<svg viewBox="0 0 100 60" width="80" height="48" class="gate-svg"><path d="M 18 12 Q 33 30 18 48 Q 48 48 68 30 Q 48 12 18 12 Z" fill="none" stroke="#f8fafc" stroke-width="3"/><path d="M 10 12 Q 25 30 10 48" fill="none" stroke="#f8fafc" stroke-width="3"/><circle cx="72" cy="30" r="4" fill="none" stroke="#f8fafc" stroke-width="3"/><line x1="0" y1="20" x2="14" y2="20" stroke="#f8fafc" stroke-width="3"/><line x1="0" y1="40" x2="14" y2="40" stroke="#f8fafc" stroke-width="3"/><line x1="76" y1="30" x2="88" y2="30" stroke="#f8fafc" stroke-width="3"/></svg>`
+    };
+
+    const questions = [
+      {
+        id: 1,
+        question: "1. The number of digits or symbols used to represent the number in the system is called ____.",
+        options: ["Base", "Basis", "Radix", "Base or radix"],
+        answer: 3,
+        note: "The number of unique digits or symbols used in a positional number system is called its base or radix."
+      },
+      {
+        id: 2,
+        question: "2. Base of octal number system is ____.",
+        options: ["2", "8", "10", "16"],
+        answer: 1,
+        note: "The octal number system uses 8 digits (0 through 7), so its base is 8."
+      },
+      {
+        id: 3,
+        question: "3. (11011)₂ = (?)₈",
+        options: ["33", "63", "27", "None of the above"],
+        answer: 0,
+        note: "Grouping binary digits into groups of 3 from right: (011)(011)₂ = 33₈."
+      },
+      {
+        id: 4,
+        question: "4. Which of the following is not a positional number system?",
+        options: ["Binary number system", "Decimal number system", "Roman number system", "None of the above"],
+        answer: 2,
+        note: "Roman numerals are non-positional because symbol values do not depend on positional powers."
+      },
+      {
+        id: 5,
+        question: "5. Binary equivalent of decimal 10 is ____",
+        options: ["10", "1010", "0010", "1100"],
+        answer: 1,
+        note: "Decimal 10 converted to binary: 10 = 8 + 2 = (1010)₂."
+      },
+      {
+        id: 6,
+        question: "6. Hexadecimal equivalent of binary 101011111 is ____",
+        options: ["15F", "AF8", "A1F", "15E"],
+        answer: 0,
+        note: "Grouping into 4 bits from right: (1)(0101)(1111)₂ = (15F)₁₆."
+      },
+      {
+        id: 7,
+        question: "7. (7)₈ + (7)₈ is ____.",
+        options: ["(14)₈", "(16)₈", "(1104)₈", "None of the above"],
+        answer: 1,
+        note: "7 + 7 = 14 in decimal. Converting 14 to octal: 14 ÷ 8 = 1 remainder 6, giving (16)₈."
+      },
+      {
+        id: 8,
+        question: "8. (A)₁₆ + (A)₁₆ is ____.",
+        options: ["(20)₁₆", "(14)₁₆", "(AA)₁₆", "(F5)₁₆"],
+        answer: 1,
+        note: "A₁₆ = 10₁₀. 10 + 10 = 20₁₀ = 1 × 16 + 4 = (14)₁₆."
+      },
+      {
+        id: 9,
+        question: "9. Negative equivalent of binary number 1001 is ____",
+        options: ["0110", "1110", "0111", "None of the above"],
+        answer: 2,
+        note: "The negative equivalent (2's complement) of 1001: flip bits (0110) and add 1 = 0111."
+      },
+      {
+        id: 10,
+        question: "10. Result of AND operation is false when ____",
+        options: ["Both operands are true", "Any one operand is true", "Any operand is false", "Both a and b are false"],
+        answer: 2,
+        note: "An AND gate outputs False if at least one operand is False (0)."
+      },
+      {
+        id: 11,
+        question: "11. ____ is the statement of Idempotent law",
+        options: ["A + A = A", "A · A = A", "Both a and b", "None of the above"],
+        answer: 2,
+        note: "Idempotent law states A + A = A and A · A = A."
+      },
+      {
+        id: 12,
+        question: "12. 2's complement in binary number is used to represent ____",
+        options: ["Positive equivalent", "Negative equivalent", "Both positive and negative", "None of the above"],
+        answer: 1,
+        note: "2's complement system is standard for representing signed negative binary numbers."
+      },
+      {
+        id: 13,
+        question: "13. The expression for Absorption law is given by ____",
+        options: ["A + AB = A", "A + AB = B", "AB + AA' = A", "A + B = B + A"],
+        answer: 0,
+        note: "Absorption law states A + AB = A because A(1 + B) = A(1) = A."
+      },
+      {
+        id: 14,
+        question: "14. In Boolean algebra A + 1 is ____",
+        options: ["A", "0", "1", "A'"],
+        answer: 2,
+        note: "According to the Dominance (Null) law, A + 1 = 1."
+      },
+      {
+        id: 15,
+        question: "15. The involution of A is equal to ____",
+        options: ["A", "A'", "1", "0"],
+        answer: 0,
+        note: "Involution law states that the double complement of a variable equals the variable itself: (A')' = A."
+      },
+      {
+        id: 16,
+        question: "16. ____ law is used to find complement of conjunction.",
+        options: ["Complement", "De Morgan's", "Involution", "Distributive"],
+        answer: 1,
+        note: "De Morgan's law states (A · B)' = A' + B' for finding the complement of a conjunction."
+      },
+      {
+        id: 17,
+        question: "17. Which one is not a basic gate?",
+        options: ["XOR gate", "XNOR gate", "NOR gate", "All of the above"],
+        answer: 3,
+        note: "The basic gates are AND, OR, and NOT. XOR, XNOR, and NOR are derived or universal gates."
+      },
+      {
+        id: 18,
+        question: "18. The inverter is ____",
+        options: ["AND gate", "NOT gate", "OR gate", "All of the above"],
+        answer: 1,
+        note: "A NOT gate is also called an inverter because it reverses the input signal."
+      },
+      {
+        id: 19,
+        question: "19. ____ is universal gate",
+        options: ["AND gate", "OR gate", "NOR gate", "XNOR gate"],
+        answer: 2,
+        note: "NOR (along with NAND) is a universal gate capable of building any Boolean circuit."
+      },
+      {
+        id: 20,
+        question: "20. There are ____ rows in truth table with 3 inputs",
+        options: ["3", "6", "8", "12"],
+        answer: 2,
+        note: "For n binary inputs, a truth table has 2ⁿ rows. For 3 inputs, 2³ = 8 rows."
+      },
+      {
+        id: 21,
+        question: "21. ____ gates produce high output when any input is low.",
+        options: ["AND", "OR", "NAND", "NOR"],
+        answer: 2,
+        note: "NAND gate outputs High (1) whenever at least one input is Low (0)."
+      },
+      {
+        id: 22,
+        question: "22. ____ produce high output when both inputs are same",
+        options: ["XOR gate", "XNOR gate", "NOR gate", "None of the above"],
+        answer: 1,
+        note: "XNOR gate outputs High (1) when all inputs are identical (both 0 or both 1)."
+      },
+      {
+        id: 23,
+        question: "23. How to represent Boolean F(x, y) = xy in logic gate?",
+        options: ["AND gate", "OR gate", "NAND gate", "NOR gate"],
+        answer: 0,
+        note: "The product F(x, y) = xy represents the logical AND operation."
+      },
+      {
+        id: 24,
+        question: "24. Which symbol represents the f(x, y) = xy + x'y' in logic gate?",
+        isSvg: true,
+        options: [
+          { label: "a.", svg: "AND" },
+          { label: "b.", svg: "NAND" },
+          { label: "c.", svg: "XOR" },
+          { label: "d.", svg: "XNOR" }
+        ],
+        answer: 3,
+        note: "f(x, y) = xy + x'y' is the Boolean function for an XNOR gate."
+      },
+      {
+        id: 25,
+        question: "25. Which symbol represents the OR gate?",
+        isSvg: true,
+        options: [
+          { label: "a.", svg: "OR" },
+          { label: "b.", svg: "AND" },
+          { label: "c.", svg: "NOR" },
+          { label: "d.", svg: "XOR" }
+        ],
+        answer: 0,
+        note: "The OR gate symbol has a curved input side and a pointed output apex."
+      },
+      {
+        id: 26,
+        question: "26. f(x, y) = xy' + x'y is a function of ____ gate.",
+        options: ["OR gate", "XOR gate", "XNOR gate", "NAND gate"],
+        answer: 1,
+        note: "The expression xy' + x'y (or x ⊕ y) defines the Exclusive-OR (XOR) gate."
+      }
+    ];
+
+    let currentQuestion = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+    let revealedStatus = new Array(questions.length).fill(false);
+
+    function loadQuestion() {
+      const q = questions[currentQuestion];
+      const quizBody = document.getElementById("quiz-body");
+      
+      // Update header
+      document.getElementById("question-count").innerText = `Question ${currentQuestion + 1} of ${questions.length}`;
+      document.getElementById("progress-bar").style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+      updateScoreCounter();
+
+      let optionsHTML = "";
+      const isRevealed = revealedStatus[currentQuestion];
+      const userSelected = userAnswers[currentQuestion];
+
+      if (q.isSvg) {
+        optionsHTML = `<div class="options-grid svg-grid">`;
+        q.options.forEach((opt, idx) => {
+          let extraClass = "";
+          if (userSelected === idx) extraClass += " selected";
+          if (isRevealed) {
+            if (idx === q.answer) extraClass += " correct";
+            else if (userSelected === idx) extraClass += " wrong";
+          }
+          optionsHTML += `
+            <button class="option-btn ${extraClass}" onclick="selectOption(${idx})">
+              <span class="option-prefix">${opt.label}</span>
+              ${svgGates[opt.svg]}
+            </button>
+          `;
+        });
+        optionsHTML += `</div>`;
+      } else {
+        const prefixes = ["a.", "b.", "c.", "d."];
+        optionsHTML = `<div class="options-grid">`;
+        q.options.forEach((opt, idx) => {
+          let extraClass = "";
+          if (userSelected === idx) extraClass += " selected";
+          if (isRevealed) {
+            if (idx === q.answer) extraClass += " correct";
+            else if (userSelected === idx) extraClass += " wrong";
+          }
+          optionsHTML += `
+            <button class="option-btn ${extraClass}" onclick="selectOption(${idx})">
+              <span class="option-prefix">${prefixes[idx]}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        });
+        optionsHTML += `</div>`;
+      }
+
+      quizBody.innerHTML = `
+        <div class="question-title">${q.question}</div>
+        ${optionsHTML}
+        <div class="note-box" id="note-box" style="display: ${isRevealed ? 'block' : 'none'}">
+          <strong>Explanation / Note:</strong> ${q.note}
+        </div>
+      `;
+
+      // Update Navigation Buttons
+      document.getElementById("prev-btn").disabled = currentQuestion === 0;
+      document.getElementById("next-btn").innerText = currentQuestion === questions.length - 1 ? "Submit Quiz" : "Next";
+    }
+
+    function selectOption(index) {
+      userAnswers[currentQuestion] = index;
+      loadQuestion();
+    }
+
+    function revealAnswer() {
+      revealedStatus[currentQuestion] = true;
+      loadQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentQuestion > 0) {
+        currentQuestion--;
+        loadQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentQuestion < questions.length - 1) {
+        currentQuestion++;
+        loadQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function calculateScore() {
+      let score = 0;
+      userAnswers.forEach((ans, idx) => {
+        if (ans === questions[idx].answer) score++;
+      });
+      return score;
+    }
+
+    function updateScoreCounter() {
+      const score = calculateScore();
+      document.getElementById("score-counter").innerText = `Score: ${score}`;
+    }
+
+    function showResults() {
+      const score = calculateScore();
+      const percentage = Math.round((score / questions.length) * 100);
+      
+      const quizBody = document.getElementById("quiz-body");
+      const quizFooter = document.getElementById("quiz-footer");
+      
+      document.getElementById("question-count").innerText = "Quiz Completed";
+      document.getElementById("progress-bar").style.width = "100%";
+
+      let reviewHTML = "";
+      questions.forEach((q, idx) => {
+        const uAns = userAnswers[idx];
+        const isCorrect = uAns === q.answer;
+        const uAnsText = uAns !== null ? (q.isSvg ? q.options[uAns].label : q.options[uAns]) : "Not Answered";
+        const cAnsText = q.isSvg ? q.options[q.answer].label : q.options[q.answer];
+
+        reviewHTML += `
+          <div class="review-item" style="border-left: 4px solid ${isCorrect ? 'var(--correct)' : 'var(--wrong)'}">
+            <div class="review-q">${q.question}</div>
+            <div class="review-ans">Your Answer: <span style="color: ${isCorrect ? '#6ee7b7' : '#fca5a5'}">${uAnsText}</span></div>
+            ${!isCorrect ? `<div class="review-ans">Correct Answer: <span style="color: #6ee7b7">${cAnsText}</span></div>` : ''}
+            <div class="review-note"><strong>Note:</strong> ${q.note}</div>
+          </div>
+        `;
+      });
+
+      quizBody.innerHTML = `
+        <div class="score-container">
+          <div class="score-circle">
+            <span class="score-value">${score}</span>
+            <span class="score-total">/ ${questions.length}</span>
+          </div>
+          <h2>Your Score: ${percentage}%</h2>
+          <p style="color: var(--text-muted); margin-top: 8px;">
+            ${percentage >= 80 ? '🎉 Excellent work! Mastered the concepts.' : percentage >= 50 ? '👍 Good attempt! Review notes below to improve.' : '📚 Keep practicing! Check explanations below.'}
+          </p>
+          <div class="review-list">
+            ${reviewHTML}
+          </div>
+        </div>
+      `;
+
+      quizFooter.innerHTML = `
+        <div></div>
+        <button class="btn btn-primary" onclick="restartQuiz()">Restart Quiz</button>
+      `;
+    }
+
+    function restartQuiz() {
+      currentQuestion = 0;
+      userAnswers.fill(null);
+      revealedStatus.fill(false);
+      
+      document.getElementById("quiz-footer").innerHTML = `
+        <button class="btn btn-secondary" id="prev-btn" onclick="prevQuestion()" disabled>Previous</button>
+        <button class="btn btn-reveal" id="reveal-btn" onclick="revealAnswer()">Reveal Answer & Note</button>
+        <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()">Next</button>
+      `;
+
+      loadQuestion();
+    }
+
+    // Initialize Quiz
+    loadQuestion();
+  </script>
+</body>
+</html>
