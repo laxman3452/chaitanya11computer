@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Programming</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.7;
+            background: #f4f6f8;
+            color: #222;
+        }
+
+        header {
+            background: #1f2937;
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #d1d5db;
+            font-size: 16px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        .section {
+            background: white;
+            margin-bottom: 25px;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .section h2 {
+            color: #1f2937;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 8px;
+        }
+
+        .section h3 {
+            color: #374151;
+            margin-top: 22px;
+            margin-bottom: 10px;
+        }
+
+        .section h4 {
+            margin-top: 15px;
+            color: #4b5563;
+        }
+
+        p {
+            margin-bottom: 12px;
+        }
+
+        ul {
+            margin: 10px 0 15px 25px;
+        }
+
+        li {
+            margin-bottom: 7px;
+        }
+
+        .highlight {
+            background: #eef2ff;
+            border-left: 5px solid #4f46e5;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .pros {
+            background: #ecfdf5;
+            border-left: 5px solid #10b981;
+            padding: 12px 15px;
+            margin: 12px 0;
+            border-radius: 5px;
+        }
+
+        .cons {
+            background: #fef2f2;
+            border-left: 5px solid #ef4444;
+            padding: 12px 15px;
+            margin: 12px 0;
+            border-radius: 5px;
+        }
+
+        .example {
+            background: #f9fafb;
+            border-left: 5px solid #6b7280;
+            padding: 12px 15px;
+            margin: 12px 0;
+            border-radius: 5px;
+        }
+
+        /* Assembly Code */
+        .code-container {
+            margin-top: 20px;
+            background: #111827;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #1f2937;
+            color: white;
+            padding: 10px 15px;
+        }
+
+        .code-header span {
+            font-weight: bold;
+        }
+
+        .copy-btn {
+            background: #374151;
+            color: white;
+            border: none;
+            padding: 7px 13px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .copy-btn:hover {
+            background: #4b5563;
+        }
+
+        pre {
+            padding: 20px;
+            overflow-x: auto;
+            color: #e5e7eb;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 15px;
+        }
+
+        .keyword {
+            color: #60a5fa;
+        }
+
+        .number {
+            color: #fbbf24;
+        }
+
+        .comment {
+            color: #9ca3af;
+        }
+
+        /* Comparison Table */
+        .table-wrapper {
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th,
+        td {
+            border: 1px solid #d1d5db;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #1f2937;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f9fafb;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #1f2937;
+            color: #d1d5db;
+            margin-top: 30px;
+        }
+
+        /* Back to Top */
+        #topBtn {
+            display: none;
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            border: none;
+            background: #1f2937;
+            color: white;
+            padding: 12px 16px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        #topBtn:hover {
+            background: #374151;
+        }
+
+        @media (max-width: 700px) {
+            header h1 {
+                font-size: 25px;
+            }
+
+            .container {
+                width: 95%;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            pre {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Computer Programming</h1>
+        <p>Programming Languages and Their Generations</p>
+    </header>
+
+    <main class="container">
+
+        <!-- 1. Computer Programming Basics -->
+        <section class="section">
+            <h2>What is Computer Programming</h2>
+
+            <div class="highlight">
+                <strong>A Computer Needs Instructions:</strong>
+                A computer cannot think on its own and it needs precise step-by-step
+                instructions called programs created by a programmer using a
+                programming language.
+            </div>
+
+            <h3>Categories of a programming language are,</h3>
+            <p>
+                Programming languages are divided into
+                <strong>Low-Level Languages</strong> and
+                <strong>High-Level Languages</strong>.
+            </p>
+        </section>
+
+
+        <!-- 2. Low-Level Languages -->
+        <section class="section">
+            <h2>Low-Level Languages</h2>
+
+            <p>
+                They are Languages that are close to the computer's hardware architecture
+                and are machine-dependent.
+            </p>
+
+            <!-- Machine Level -->
+            <h3>Machine Level Language (1st Generation)</h3>
+
+            <div class="highlight">
+                <strong></strong>
+                It Uses binary digits (0 and 1) directly understood by the CPU.
+            </div>
+
+            <div class="example">
+                <strong>Example:</strong>
+                Representing a switch state where
+                <strong>1 = ON / Charged</strong> and
+                <strong>0 = OFF / Discharged</strong>.
+            </div>
+
+            <div class="pros">
+                <strong>Pros:</strong>
+                It is Translation-free and runs fastest and highly efficient.
+            </div>
+
+            <div class="cons">
+                <strong>Cons:</strong>
+                It is Machine-dependent and very difficult to write/read and is more error-prone.
+            </div>
+
+
+            <!-- Assembly Level -->
+            <h3>Assembly Level Language (2nd Generation)</h3>
+
+            <div class="highlight">
+                <strong></strong>
+                It Uses short alphanumeric codes called mnemonics instead of binary
+                numbers and Requires an assembler to translate code into machine language.
+            </div>
+
+            <div class="example">
+                <strong>Examples of Mnemonics:</strong>
+                ADD B to add values, SUB for subtraction, or HLT to halt execution.
+            </div>
+
+            <h4>Assembly Program to Add Two Numbers</h4>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>Assembly Language</span>
+                    <button class="copy-btn" onclick="copyCode()">Copy Code</button>
+                </div>
+
+                <pre id="assemblyCode"><span class="comment">; A simple Assembly program to add two numbers</span>
+
+<span class="keyword">MOV</span> AL, <span class="number">5</span>      <span class="comment">; Load the number 5 into processor register AL</span>
+<span class="keyword">ADD</span> AL, <span class="number">3</span>      <span class="comment">; Add the number 3 to the value in register AL (AL is now 8)</span>
+<span class="keyword">HLT</span>            <span class="comment">; Halt/stop processor execution</span></pre>
+            </div>
+
+            <div class="pros">
+                <strong>Pros:</strong>
+                It is Easier to understand/use than binary, less error-prone.
+                
+            </div>
+
+            <div class="cons">
+                <strong>Cons:</strong>
+                It is Still machine-dependent and has a slower development time
+                than high-level languages.
+            </div>
+        </section>
+
+
+        <!-- 3. High-Level Languages -->
+        <section class="section">
+            <h2> High-Level Languages</h2>
+
+            <p>
+                They are Languages that are machine-independent and written in plain
+                English and mathematical terms and Requires a translator
+                (compiler/interpreter) to convert to machine code.
+            </p>
+
+            <h3>A. Procedure-Oriented Languages (3GLs)</h3>
+
+            <div class="highlight">
+                <strong></strong>
+                It Focuses on step-by-step procedures/functions.
+            </div>
+
+            <div class="example">
+                <strong>Example:</strong>
+                C, C++, JAVA, COBOL, FORTRAN.
+            </div>
+
+
+            <h3>B. Problem-Oriented / Result-Oriented Languages (4GLs)</h3>
+
+            <div class="highlight">
+                <strong></strong>
+                They are Application-specific languages where the user specifies what
+                output is needed rather than how to step-by-step calculate it.
+            </div>
+
+            <div class="example">
+                <strong>Example:</strong>
+                SQL, MYSQL, RPG-II.
+            </div>
+        </section>
+
+
+        <!-- 4. Comparison -->
+        <section class="section">
+            <h2>3GLs vs 4GLs</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>3GLs (3rd Generation language)</th>
+                            <th>4GLs (4th Generation language)</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Purpose</td>
+                            <td>They are General-purpose language.</td>
+                            <td>They are Application/Problem-specific language.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Approach</td>
+                            <td>They are Procedure-oriented (step-by-step instructions.)</td>
+                            <td>They are Result-oriented (what to achieve)</td>
+                        </tr>
+
+                        <tr>
+                            <td>Instruction Count</td>
+                            <td>They have Large number of detailed instructions</td>
+                            <td>They have Comparatively fewer instructions</td>
+                        </tr>
+
+                        <tr>
+                            <td>Debugging</td>
+                            <td>They are Harder to debug/modify</td>
+                            <td>They are Easier to find errors and maintain</td>
+                        </tr>
+
+                        <tr>
+                            <td>Examples</td>
+                            <td>C, Java, PHP, BASIC</td>
+                            <td>SQL, MySQL</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <!-- 5. Natural Languages -->
+        <section class="section">
+            <h2> Natural Languages (5th Generation / 5GL)</h2>
+
+            <div class="highlight">
+                <strong>Concept:</strong>
+                They are Human-like languages designed for artificial intelligence,
+                neural networks, and expert systems so users can interact naturally.
+            </div>
+
+            <div class="example">
+                <strong>Example:</strong>
+                LISP, PROLOG.
+            </div>
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>Computer Programming</p>
+    </footer>
+
+
+    <!-- Back to Top Button -->
+    <button id="topBtn" onclick="scrollToTop()">↑</button>
+
+
+    <script>
+        // Copy Assembly Code
+        function copyCode() {
+            const code = `; A simple Assembly program to add two numbers
+
+MOV AL, 5      ; Load the number 5 into processor register AL
+ADD AL, 3      ; Add the number 3 to the value in register AL (AL is now 8)
+HLT            ; Halt/stop processor execution`;
+
+            navigator.clipboard.writeText(code).then(() => {
+                const button = document.querySelector(".copy-btn");
+
+                button.textContent = "Copied!";
+
+                setTimeout(() => {
+                    button.textContent = "Copy Code";
+                }, 1500);
+            });
+        }
+
+
+        // Show/Hide Back to Top Button
+        const topBtn = document.getElementById("topBtn");
+
+        window.addEventListener("scroll", function () {
+            if (window.scrollY > 300) {
+                topBtn.style.display = "block";
+            } else {
+                topBtn.style.display = "none";
+            }
+        });
+
+
+        // Scroll to Top
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+    </script>
+
+</body>
+</html>
+```
