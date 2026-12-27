@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Multimedia Study Hub</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS for 3D Flashcards, Smooth Transitions, and Demos -->
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .perspective { perspective: 1200px; }
+        .preserve-3d { transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.5); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.8); }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.8; }
+            100% { transform: scale(1.8); opacity: 0; }
+        }
+        .audio-pulse::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background: currentColor;
+            animation: pulse-ring 1s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand / Title -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-md font-bold text-lg">
+                    MM
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg leading-tight tracking-tight">Multimedia Study Hub</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Interactive Visual Learning & Notes</p>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="relative flex-1 max-w-md min-w-[200px] order-3 sm:order-2 w-full sm:w-auto">
+                <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+                <input id="globalSearch" type="text" placeholder="Search notes (e.g., MP3, CBT, MPEG, optical illusion)..." 
+                    class="w-full pl-10 pr-4 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-900 outline-none transition-all">
+                <button id="clearSearch" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs font-medium">Clear</button>
+            </div>
+
+            <!-- Actions: Progress Pill & Dark Mode -->
+            <div class="flex items-center gap-3 order-2 sm:order-3">
+                <div class="hidden md:flex items-center gap-2 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-full text-xs font-medium">
+                    <span class="text-slate-500 dark:text-slate-400">Progress:</span>
+                    <div class="w-20 h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div id="progressBar" class="h-full bg-emerald-500 transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <span id="progressText" class="text-emerald-600 dark:text-emerald-400 font-bold">0%</span>
+                </div>
+
+                <button id="themeToggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    <svg id="sunIcon" class="w-5 h-5 text-amber-500 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <svg id="moonIcon" class="w-5 h-5 text-indigo-600 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex overflow-x-auto gap-1 pb-2 no-scrollbar" id="navTabs">
+            <button data-tab="components" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-medium transition-all bg-indigo-600 text-white shadow-sm">
+                1. Components
+            </button>
+            <button data-tab="applications" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                2. Applications
+            </button>
+            <button data-tab="animation" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                3. Computer Animation
+            </button>
+            <button data-tab="proscons" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                4. Pros & Cons
+            </button>
+            <button data-tab="comparison" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                5. Video vs Animation
+            </button>
+            <div class="w-px h-6 bg-slate-200 dark:bg-slate-700 my-auto mx-1 shrink-0"></div>
+            <button data-tab="flashcards" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-1.5">
+                🗂️ Flashcards
+            </button>
+            <button data-tab="quiz" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-1.5">
+                🎯 Quiz
+            </button>
+            <button data-tab="notes" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-1.5">
+                📝 My Notes
+            </button>
+        </nav>
+    </header>
+
+    <!-- Search Results Banner (Hidden by default) -->
+    <div id="searchBanner" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 w-full">
+        <div class="bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 rounded-2xl p-4 sm:p-6">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="font-bold text-indigo-900 dark:text-indigo-200 flex items-center gap-2">
+                    🔍 Search Results for "<span id="searchQueryLabel"></span>"
+                </h2>
+                <span id="searchCount" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-200 dark:bg-indigo-800 text-indigo-900 dark:text-indigo-100"></span>
+            </div>
+            <div id="searchResultsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1 w-full">
+
+        <!-- ================= TAB 1: MULTIMEDIA & 5 COMPONENTS ================= -->
+        <section id="tab-components" class="tab-panel space-y-6">
+            <!-- Hero Definition Card -->
+            <div class="bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-700 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="space-y-3 max-w-3xl">
+                        <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold tracking-wide uppercase">Core Concept</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">What is Multimedia?</h2>
+                        <p class="text-indigo-100 text-base sm:text-lg leading-relaxed">
+                            Multimedia is the computer-controlled integration of two or more media elements such as <strong>text, graphics, audio, video, and animation</strong>. It is used to present information digitally in an attractive and interactive manner.
+                        </p>
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <span class="px-3.5 py-1.5 rounded-xl bg-white/15 backdrop-blur-sm text-sm font-medium">
+                                <strong>Multi</strong> = many
+                            </span>
+                            <span class="px-3.5 py-1.5 rounded-xl bg-white/15 backdrop-blur-sm text-sm font-medium">
+                                <strong>Media</strong> = material through which information is conveyed
+                            </span>
+                        </div>
+                    </div>
+                    <button onclick="markReviewed('components')" id="btn-review-components" class="self-start md:self-center shrink-0 px-5 py-2.5 rounded-xl bg-white text-indigo-700 font-semibold text-sm shadow-md hover:bg-indigo-50 transition-all flex items-center gap-2">
+                        <span>Mark as Reviewed</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive Component Explorer Grid -->
+            <div>
+                <h3 class="text-xl font-bold mb-1">The 5 Main Components of Multimedia</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">Click any component card to expand details and try the interactive visual/audio demos.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="componentsGrid">
+                    
+                    <!-- Component 1: Text -->
+                    <div class="component-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:shadow-md transition-all cursor-pointer" data-expanded="false">
+                        <div class="flex items-start justify-between">
+                            <div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center text-2xl font-bold">Aa</div>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Basic Element</span>
+                        </div>
+                        <h4 class="text-lg font-bold mt-4">Text</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+                            It is the characters that are used to create words, sentences, and paragraphs. It is the basic element of multimedia used for providing information, menus, and navigation systems.
+                        </p>
+                        <div class="demo-area mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+                            <p class="text-xs font-semibold text-slate-400 uppercase mb-2">Interactive Typography Demo</p>
+                            <div class="flex items-center gap-2">
+                                <button onclick="event.stopPropagation(); changeTextDemo('font-sans')" class="px-2.5 py-1 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-900/40">Sans</button>
+                                <button onclick="event.stopPropagation(); changeTextDemo('font-serif')" class="px-2.5 py-1 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-900/40 font-serif">Serif</button>
+                                <button onclick="event.stopPropagation(); changeTextDemo('font-mono')" class="px-2.5 py-1 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-900/40 font-mono">Mono</button>
+                            </div>
+                            <p id="textDemoSample" class="mt-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-sm font-sans transition-all">
+                                "Characters form words, sentences & menus."
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Component 2: Graphics -->
+                    <div class="component-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:shadow-md transition-all cursor-pointer">
+                        <div class="flex items-start justify-between">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-2xl">🎨</div>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Visual</span>
+                        </div>
+                        <h4 class="text-lg font-bold mt-4">Graphics</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+                            It is any two-dimensional figure created manually by drawing or painting, or by using computer technology. It includes photographs, charts, flowcharts, and 2D/3D artwork used for pictorial representation.
+                        </p>
+                        <div class="demo-area mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+                            <p class="text-xs font-semibold text-slate-400 uppercase mb-2">Interactive Vector Graphic (SVG)</p>
+                            <div class="flex items-center justify-between bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl">
+                                <svg width="90" height="50" viewBox="0 0 90 50" class="overflow-visible">
+                                    <rect id="gBar1" x="8" y="20" width="16" height="25" rx="4" fill="#10b981" class="transition-all duration-300"/>
+                                    <rect id="gBar2" x="34" y="10" width="16" height="35" rx="4" fill="#3b82f6" class="transition-all duration-300"/>
+                                    <rect id="gBar3" x="60" y="28" width="16" height="17" rx="4" fill="#8b5cf6" class="transition-all duration-300"/>
+                                </svg>
+                                <button onclick="event.stopPropagation(); randomizeChart()" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition-colors">
+                                    Update Chart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Component 3: Audio -->
+                    <div class="component-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:shadow-md transition-all cursor-pointer">
+                        <div class="flex items-start justify-between">
+                            <div class="w-12 h-12 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center text-2xl">🔊</div>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Sound</span>
+                        </div>
+                        <h4 class="text-lg font-bold mt-4">Audio</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+                            It is the sound element of multimedia which includes speech, music, voice recordings, and sound effects.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mt-3">
+                            <span class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">MP3</span>
+                            <span class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">WAV</span>
+                            <span class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">WMA</span>
+                            <span class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">MIDI</span>
+                            <span class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">AAC</span>
+                            <span class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">RealAudio</span>
+                        </div>
+                        <div class="demo-area mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+                            <p class="text-xs font-semibold text-slate-400 uppercase mb-2">Web Audio Synthesizer Demo</p>
+                            <div class="flex items-center gap-2">
+                                <button id="audioChimeBtn" onclick="event.stopPropagation(); playSampleChime(523.25)" class="relative flex-1 px-3 py-2 text-xs font-semibold rounded-xl bg-amber-500 text-white hover:bg-amber-600 transition-colors flex items-center justify-center gap-1.5">
+                                    ▶ Play Chime
+                                </button>
+                                <button onclick="event.stopPropagation(); playChord()" class="px-3 py-2 text-xs font-semibold rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-amber-100 dark:hover:bg-amber-900/40 transition-colors">
+                                    🎵 Chord
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Component 4: Video -->
+                    <div class="component-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:shadow-md transition-all cursor-pointer">
+                        <div class="flex items-start justify-between">
+                            <div class="w-12 h-12 rounded-xl bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400 flex items-center justify-center text-2xl">🎬</div>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Moving Pictures</span>
+                        </div>
+                        <h4 class="text-lg font-bold mt-4">Video</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+                            It is the technology of capturing, recording, processing, transmitting, and displaying moving pictures visually on a screen.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mt-3">
+                            <span class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">MPEG</span>
+                            <span class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">AVI</span>
+                            <span class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">WMV</span>
+                            <span class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">QuickTime</span>
+                        </div>
+                        <div class="demo-area mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 flex items-center gap-3 text-xs text-slate-600 dark:text-slate-300">
+                                <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
+                                <span>Captures real-world continuous motion directly.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Component 5: Animation (with FPS Slider Demo) -->
+                    <div class="component-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:shadow-md transition-all md:col-span-2 lg:col-span-2">
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                            <div>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-xl bg-violet-100 dark:bg-violet-900/40 text-violet-600 dark:text-violet-400 flex items-center justify-center text-2xl">✨</div>
+                                    <div>
+                                        <h4 class="text-lg font-bold">Animation</h4>
+                                        <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-violet-50 dark:bg-violet-900/30 text-violet-700 dark:text-violet-300">Optical Illusion of Motion</span>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed max-w-2xl">
+                                    It is the process of generating an optical illusion of movement by displaying sequential frames or computer graphics at a rapid motion. It is commonly used in web pages, desktop applications, and interactive media.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Live FPS Slider Demo -->
+                        <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Live Frame-Rate (FPS) Demo — Adjust to see optical illusion!</p>
+                                <span id="fpsValueLabel" class="text-xs font-bold px-2.5 py-1 rounded-full bg-violet-600 text-white">12 FPS</span>
+                            </div>
+                            <div class="bg-slate-900 rounded-xl p-4 relative h-24 overflow-hidden flex items-center">
+                                <div id="fpsTrackLine" class="absolute inset-x-4 h-0.5 bg-slate-700"></div>
+                                <div id="fpsBall" class="w-10 h-10 rounded-full bg-gradient-to-tr from-violet-500 to-fuchsia-400 shadow-lg shadow-violet-500/40 relative z-10 flex items-center justify-center text-white text-xs font-bold">
+                                    F1
+                                </div>
+                            </div>
+                            <div class="mt-3 flex items-center gap-3">
+                                <span class="text-xs text-slate-500">Choppy (1 FPS)</span>
+                                <input id="fpsSlider" type="range" min="1" max="30" value="12" class="flex-1 accent-violet-600 cursor-pointer">
+                                <span class="text-xs text-slate-500">Smooth (30 FPS)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 2: APPLICATION AREAS ================= -->
+        <section id="tab-applications" class="tab-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Section 2</span>
+                    <h2 class="text-2xl font-extrabold mt-1">Application Areas of Multimedia</h2>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-2xl">
+                        Multimedia is the integration of multiple media elements together to influence the given information so that it can be presented in an attractive and interactive manner.
+                    </p>
+                </div>
+                <button onclick="markReviewed('applications')" id="btn-review-applications" class="self-start sm:self-center shrink-0 px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors">
+                    Mark as Reviewed
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="applicationsGrid">
+                <!-- Populated dynamically via JS for clean structure -->
+            </div>
+        </section>
+
+        <!-- ================= TAB 3: COMPUTER ANIMATION & FILM MAKING ================= -->
+        <section id="tab-animation" class="tab-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400">Section 3</span>
+                    <h2 class="text-2xl font-extrabold mt-1">Computer Animation & Film Making</h2>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 max-w-3xl leading-relaxed">
+                        Computer animation is the process used for generating an <strong>optical illusion of movement</strong> of images by using computer graphics at rapid motion. It is created <strong>frame by frame</strong> by repeatedly replacing an image with a similar new image.
+                    </p>
+                </div>
+                <button onclick="markReviewed('animation')" id="btn-review-animation" class="self-start sm:self-center shrink-0 px-4 py-2 rounded-xl bg-violet-600 text-white text-sm font-semibold hover:bg-violet-700 transition-colors">
+                    Mark as Reviewed
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+                <!-- Film Making Use Card -->
+                <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-violet-100 dark:bg-violet-900/40 text-violet-600 dark:text-violet-400 flex items-center justify-center text-2xl mb-4">🎥</div>
+                        <h3 class="text-lg font-bold">How is it used in Film Making?</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                            In film making industries, computer animation is used to develop:
+                        </p>
+                        <ul class="mt-4 space-y-3 text-sm text-slate-700 dark:text-slate-200">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-violet-500 font-bold">✦</span>
+                                <span><strong>Special Effects (VFX)</strong> that enhance real-world footage.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-violet-500 font-bold">✦</span>
+                                <span><strong>Animated Scenes</strong> and characters built digitally.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-violet-500 font-bold">✦</span>
+                                <span><strong>Interactive Animations</strong> that are difficult or impossible to record directly with a camera.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 p-4 rounded-2xl bg-violet-50 dark:bg-violet-950/40 border border-violet-100 dark:border-violet-900 text-xs text-violet-800 dark:text-violet-200">
+                        💡 <strong>Tip:</strong> Try scrubbing through the flipbook frames on the right to see how replacing still images creates motion!
+                    </div>
+                </div>
+
+                <!-- Interactive Frame-by-Frame Scrubber / Flipbook Demo -->
+                <div class="lg:col-span-3 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="text-lg font-bold">Interactive Flipbook Demo</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Step through individual frames or hit Play.</p>
+                        </div>
+                        <span id="frameIndicator" class="px-3 py-1 rounded-full bg-slate-900 text-white dark:bg-violet-600 text-xs font-mono font-bold">Frame 1 / 8</span>
+                    </div>
+
+                    <!-- Stage -->
+                    <div class="bg-slate-900 rounded-2xl h-56 flex items-center justify-center relative overflow-hidden border border-slate-800">
+                        <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#64748b 1px, transparent 1px); background-size: 18px 18px;"></div>
+                        <svg id="flipbookSvg" width="220" height="160" viewBox="0 0 220 160" class="relative z-10">
+                            <!-- Ground -->
+                            <line x1="20" y1="140" x2="200" y2="140" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+                            <!-- Shadow -->
+                            <ellipse id="fbShadow" cx="110" cy="140" rx="22" ry="5" fill="rgba(0,0,0,0.45)" />
+                            <!-- Character / Ball -->
+                            <circle id="fbBall" cx="110" cy="110" r="24" fill="#8b5cf6" stroke="#c4b5fd" stroke-width="3"/>
+                            <!-- Eyes to give personality -->
+                            <g id="fbFace">
+                                <circle cx="102" cy="106" r="3" fill="#fff"/>
+                                <circle cx="118" cy="106" r="3" fill="#fff"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Scrubber Controls -->
+                    <div class="mt-5 space-y-3">
+                        <input id="frameScrubber" type="range" min="0" max="7" value="0" class="w-full accent-violet-600 cursor-pointer">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <button onclick="stepFrame(-1)" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-medium">⏮ Prev</button>
+                                <button id="fbPlayBtn" onclick="toggleFlipbookPlay()" class="px-5 py-1.5 rounded-xl bg-violet-600 text-white hover:bg-violet-700 text-sm font-semibold shadow-sm">▶ Play</button>
+                                <button onclick="stepFrame(1)" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-medium">Next ⏭</button>
+                            </div>
+                            <span id="fbStateDesc" class="text-xs text-slate-500 dark:text-slate-400 font-medium">Squash & Prep</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 4: ADVANTAGES & DISADVANTAGES ================= -->
+        <section id="tab-proscons" class="tab-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Section 4</span>
+                    <h2 class="text-2xl font-extrabold mt-1">Advantages & Disadvantages of Multimedia</h2>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">Click any item to check it off as mastered.</p>
+                </div>
+                <button onclick="markReviewed('proscons')" id="btn-review-proscons" class="self-start sm:self-center shrink-0 px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors">
+                    Mark as Reviewed
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Advantages Column -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl border border-emerald-200 dark:border-emerald-900/60 p-6 shadow-sm">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl">👍</div>
+                        <h3 class="text-xl font-bold text-emerald-700 dark:text-emerald-400">Advantages</h3>
+                    </div>
+                    <div class="space-y-3" id="advantagesList"></div>
+                </div>
+
+                <!-- Disadvantages Column -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl border border-rose-200 dark:border-rose-900/60 p-6 shadow-sm">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400 flex items-center justify-center text-xl">👎</div>
+                        <h3 class="text-xl font-bold text-rose-700 dark:text-rose-400">Disadvantages</h3>
+                    </div>
+                    <div class="space-y-3" id="disadvantagesList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 5: VIDEO VS ANIMATION ================= -->
+        <section id="tab-comparison" class="tab-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">Section 5</span>
+                    <h2 class="text-2xl font-extrabold mt-1">Video vs. Animation</h2>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-3xl">
+                        <strong>Video</strong> is the technology of capturing, recording, processing, transmitting, and reconstructing moving pictures that we can see visually on a screen. Common video formats include <strong>MPEG, AVI, WMV, and QuickTime</strong>.
+                    </p>
+                </div>
+                <button onclick="markReviewed('comparison')" id="btn-review-comparison" class="self-start sm:self-center shrink-0 px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-semibold hover:bg-rose-700 transition-colors">
+                    Mark as Reviewed
+                </button>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200 dark:divide-slate-800">
+                    <!-- Video Side -->
+                    <div class="p-6 sm:p-8 bg-rose-50/30 dark:bg-rose-950/10">
+                        <div class="flex items-center gap-3 mb-6">
+                            <span class="text-3xl">📹</span>
+                            <div>
+                                <h3 class="text-xl font-bold text-rose-700 dark:text-rose-400">Video</h3>
+                                <p class="text-xs text-slate-500">Formats: MPEG, AVI, WMV, QuickTime</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                <span class="text-xs font-bold uppercase text-rose-500">Source</span>
+                                <p class="text-sm mt-1 text-slate-700 dark:text-slate-200 leading-relaxed">
+                                    Recorded from <strong>real-world moving scenes</strong>.
+                                </p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                <span class="text-xs font-bold uppercase text-rose-500">Motion Creation</span>
+                                <p class="text-sm mt-1 text-slate-700 dark:text-slate-200 leading-relaxed">
+                                    Captures <strong>continuous real-life motion directly</strong>.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Animation Side -->
+                    <div class="p-6 sm:p-8 bg-violet-50/30 dark:bg-violet-950/10">
+                        <div class="flex items-center gap-3 mb-6">
+                            <span class="text-3xl">✨</span>
+                            <div>
+                                <h3 class="text-xl font-bold text-violet-700 dark:text-violet-400">Animation</h3>
+                                <p class="text-xs text-slate-500">Sequential drawings / Computer graphics</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                <span class="text-xs font-bold uppercase text-violet-500">Source</span>
+                                <p class="text-sm mt-1 text-slate-700 dark:text-slate-200 leading-relaxed">
+                                    Created by displaying <strong>frames of drawings or computer-generated graphics</strong> in rapid motion.
+                                </p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                <span class="text-xs font-bold uppercase text-violet-500">Motion Creation</span>
+                                <p class="text-sm mt-1 text-slate-700 dark:text-slate-200 leading-relaxed">
+                                    Creates an <strong>optical illusion of movement</strong> by interpolating transition frames between still images.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 6: FLASHCARD MODE ================= -->
+        <section id="tab-flashcards" class="tab-panel hidden space-y-6">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="text-2xl font-extrabold">Active Recall Flashcards</h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Click the card to flip between the question and answer.</p>
+            </div>
+
+            <div class="max-w-xl mx-auto perspective">
+                <div id="flashcardInner" onclick="flipCard()" class="preserve-3d relative w-full h-72 cursor-pointer">
+                    <!-- Front -->
+                    <div class="backface-hidden absolute inset-0 bg-white dark:bg-slate-900 rounded-3xl border-2 border-indigo-200 dark:border-indigo-800 shadow-lg p-8 flex flex-col items-center justify-center text-center">
+                        <span id="fcCategory" class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 mb-4">Category</span>
+                        <h3 id="fcQuestion" class="text-xl sm:text-2xl font-bold leading-snug">Question?</h3>
+                        <p class="text-xs text-slate-400 mt-6">Click to reveal answer ↻</p>
+                    </div>
+                    <!-- Back -->
+                    <div class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-br from-indigo-600 to-violet-700 text-white rounded-3xl shadow-lg p-8 flex flex-col items-center justify-center text-center overflow-y-auto">
+                        <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white/20 mb-3">Answer</span>
+                        <p id="fcAnswer" class="text-base sm:text-lg leading-relaxed font-medium">Answer</p>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="flex items-center justify-between mt-6">
+                    <button onclick="changeCard(-1)" class="px-5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-semibold text-sm hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                        ← Previous
+                    </button>
+                    <span id="fcCounter" class="text-sm font-bold text-slate-500">1 / 10</span>
+                    <button onclick="changeCard(1)" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-700 transition-colors shadow-sm">
+                        Next →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 7: QUIZ MODE ================= -->
+        <section id="tab-quiz" class="tab-panel hidden space-y-6">
+            <div class="max-w-2xl mx-auto bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8">
+                <div id="quizActiveView">
+                    <div class="flex items-center justify-between mb-6">
+                        <span id="quizProgressLabel" class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Question 1 of 8</span>
+                        <span id="quizScoreBadge" class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">Score: 0</span>
+                    </div>
+                    <h3 id="quizQuestionText" class="text-lg sm:text-xl font-bold mb-6 leading-snug">Loading...</h3>
+                    <div id="quizOptionsContainer" class="space-y-3"></div>
+                    <div id="quizFeedback" class="hidden mt-5 p-4 rounded-2xl text-sm font-medium"></div>
+                    <div class="mt-6 flex justify-end">
+                        <button id="quizNextBtn" onclick="nextQuizQuestion()" class="hidden px-6 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-700 transition-colors">
+                            Next Question →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Results View -->
+                <div id="quizResultView" class="hidden text-center py-6 space-y-4">
+                    <div class="text-5xl">🎉</div>
+                    <h3 class="text-2xl font-extrabold">Quiz Completed!</h3>
+                    <p id="quizFinalScore" class="text-lg font-medium text-slate-600 dark:text-slate-300"></p>
+                    <button onclick="restartQuiz()" class="mt-4 px-6 py-3 rounded-xl bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-700 transition-colors shadow-md">
+                        🔄 Retry Quiz
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 8: PERSONAL NOTES ================= -->
+        <section id="tab-notes" class="tab-panel hidden space-y-4">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 max-w-4xl mx-auto">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h2 class="text-2xl font-extrabold">My Personal Study Notes</h2>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Automatically saved to your browser's local storage.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="noteSavedStatus" class="text-xs font-medium text-emerald-600 dark:text-emerald-400 opacity-0 transition-opacity">✓ Saved</span>
+                        <button onclick="clearPersonalNotes()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors">
+                            Clear Notes
+                        </button>
+                    </div>
+                </div>
+                <textarea id="personalNotesArea" rows="12" placeholder="Write your own reminders, exam tips, or summary points here..."
+                    class="w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none text-sm leading-relaxed resize-y"></textarea>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-5 text-center text-xs text-slate-500 dark:text-slate-400">
+        Interactive Multimedia Study Hub • All study progress & personal notes are stored locally on your device.
+    </footer>
+
+    <!-- Application JavaScript -->
+    <script>
+        /* =========================================================
+           1. DATA DEFINITIONS (Exact Study Notes Content)
+        ========================================================= */
+        const applicationsData = [
+            { icon: '🎨', title: 'Creative Industries', desc: 'Used in advertising agencies, media houses, journalism, and commercial arts for effective presentations.' },
+            { icon: '🎮', title: 'Entertainment and Fine Arts', desc: 'Heavily used in movies, video games, and interactive animations to develop special effects and virtual environments.' },
+            { icon: '🎓', title: 'Education', desc: 'Used to produce Computer Based Training (CBT) courses, digital encyclopedias, and e-learning materials that make teaching and learning lively.' },
+            { icon: '💼', title: 'Journalism and Business', desc: 'Used for advertisements, product demos, employee training, sales presentations, and live conferencing.' },
+            { icon: '🌐', title: 'Web Pages', desc: 'Used to add audio, video, photos, and animations to websites to make them more attractive and interactive.' },
+            { icon: '🏥', title: 'Health and Medical', desc: 'Used to train doctors through virtual surgery, simulate diseases, and plan surgical procedures using imaging scans.' },
+            { icon: '🔬', title: 'Science and Research', desc: 'Used for modeling and simulation, such as viewing and manipulating molecular models.' }
+        ];
+
+        const advantagesData = [
+            'It is integrated and interactive, making it easy to provide feedback.',
+            'It is flexible because digital media can be easily changed and modified.',
+            'It can be used for a wide variety of audiences, from one person to a whole group.',
+            'It is user-friendly and improves the quality of presentation while retaining audience attention.',
+            'It is multi-sensorial because it uses the user\'s senses like seeing and hearing.'
+        ];
+
+        const disadvantagesData = [
+            'It can cause information overload and takes a lot of time to compile.',
+            'It is sometimes overused by presenters, which can distract the audience from the main message.',
+            'It can leave the impression that the presenter does not understand the subject and is just reading slides.',
+            'It can be expensive because it requires a wide range of resources.',
+            'It involves large files like audio and video, which take more storage space and longer time to load.'
+        ];
+
+        const flashcardsData = [
+            { category: 'Definition', q: 'What does the word "multimedia" mean?', a: 'Multi means many, and media means material through which information is conveyed.' },
+            { category: 'Components', q: 'List the 5 main components of multimedia.', a: 'Text, Graphics, Audio, Video, and Animation.' },
+            { category: 'Audio', q: 'What are common audio file formats?', a: 'MP3, WAV, WMA, MIDI, AAC, and RealAudio.' },
+            { category: 'Video', q: 'What are common video file formats?', a: 'MPEG, AVI, WMV, and QuickTime.' },
+            { category: 'Education', q: 'What is CBT in multimedia education?', a: 'Computer Based Training (CBT) courses, alongside digital encyclopedias and e-learning materials.' },
+            { category: 'Animation', q: 'How is computer animation created?', a: 'Frame by frame by repeatedly replacing an image with a similar new image at rapid motion to create an optical illusion of movement.' },
+            { category: 'Film Making', q: 'How is computer animation used in film making?', a: 'To develop special effects, animated scenes, and interactive animations that are difficult or impossible to record directly with a camera.' },
+            { category: 'Advantages', q: 'Why is multimedia called "multi-sensorial"?', a: 'Because it uses the user\'s senses like seeing and hearing.' },
+            { category: 'Comparison', q: 'How does Video differ from Animation?', a: 'Video is recorded from real-world moving scenes and captures continuous real-life motion directly. Animation displays frames of drawings/graphics to create an optical illusion of movement.' }
+        ];
+
+        const quizData = [
+            {
+                q: 'Which of the following is NOT one of the five main components of multimedia?',
+                options: ['Text', 'Graphics', 'Hardware', 'Animation'],
+                answer: 2
+            },
+            {
+                q: 'Which set contains ONLY common audio formats?',
+                options: ['MP3, WAV, AAC, MIDI', 'MPEG, AVI, WMV, QuickTime', 'MP3, AVI, WAV, MPEG', 'QuickTime, WMA, RealAudio, AVI'],
+                answer: 0
+            },
+            {
+                q: 'What does CBT stand for in the Education application area?',
+                options: ['Computer Basic Technology', 'Computer Based Training', 'Creative Broadcast Tool', 'Central Binary Transmission'],
+                answer: 1
+            },
+            {
+                q: 'In which application area is multimedia used for virtual surgery and simulating diseases?',
+                options: ['Science and Research', 'Creative Industries', 'Health and Medical', 'Journalism and Business'],
+                answer: 2
+            },
+            {
+                q: 'Computer animation generates movement by:',
+                options: ['Recording continuous real-world motion', 'Creating an optical illusion of movement frame by frame', 'Converting audio into graphics', 'Compressing MPEG video files'],
+                answer: 1
+            },
+            {
+                q: 'Which of the following is an ADVANTAGE of multimedia?',
+                options: ['It involves large files that load slowly', 'It can cause information overload', 'It is multi-sensorial (uses seeing and hearing)', 'It is expensive to produce'],
+                answer: 2
+            },
+            {
+                q: 'Which of the following is a DISADVANTAGE of multimedia?',
+                options: ['It is flexible and easily modified', 'It is integrated and interactive', 'It can leave the impression the presenter is just reading slides', 'It improves presentation quality'],
+                answer: 2
+            },
+            {
+                q: 'Which statement accurately compares Video and Animation?',
+                options: [
+                    'Video uses still drawings while animation uses real-world cameras',
+                    'Video captures continuous real-life motion directly, while animation interpolates frames between still images',
+                    'Video and animation are identical technologies',
+                    'Animation only uses MPEG and AVI formats'
+                ],
+                answer: 1
+            }
+        ];
+
+        const searchIndex = [
+            { tab: 'components', title: 'Multimedia Definition', text: 'Computer-controlled integration of two or more media elements: text, graphics, audio, video, animation. Multi = many, media = material.' },
+            { tab: 'components', title: 'Text Component', text: 'Characters used to create words, sentences, paragraphs. Basic element for information, menus, navigation systems.' },
+            { tab: 'components', title: 'Graphics Component', text: '2D figure created manually or by computer: photographs, charts, flowcharts, 2D/3D artwork.' },
+            { tab: 'components', title: 'Audio Component', text: 'Speech, music, voice recordings, sound effects. Formats: MP3, WAV, WMA, MIDI, AAC, RealAudio.' },
+            { tab: 'components', title: 'Video Component', text: 'Capturing, recording, processing, transmitting, displaying moving pictures. Formats: MPEG, AVI, WMV, QuickTime.' },
+            { tab: 'components', title: 'Animation Component', text: 'Optical illusion of movement by displaying sequential frames or computer graphics at rapid motion.' },
+            ...applicationsData.map(a => ({ tab: 'applications', title: a.title, text: a.desc })),
+            { tab: 'animation', title: 'Computer Animation & Film Making', text: 'Optical illusion of movement frame by frame. Used for special effects, animated scenes, interactive animations impossible to record with camera.' },
+            ...advantagesData.map(d => ({ tab: 'proscons', title: 'Advantage', text: d })),
+            ...disadvantagesData.map(d => ({ tab: 'proscons', title: 'Disadvantage', text: d })),
+            { tab: 'comparison', title: 'Video vs Animation', text: 'Video recorded from real-world moving scenes (MPEG, AVI, WMV, QuickTime). Animation interpolates transition frames between still images.' }
+        ];
+
+        /* =========================================================
+           2. THEME & NAVIGATION LOGIC
+        ========================================================= */
+        const htmlEl = document.documentElement;
+        if (localStorage.getItem('mm_theme') === 'dark' || (!localStorage.getItem('mm_theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlEl.classList.add('dark');
+        }
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            localStorage.setItem('mm_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.className = 'tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-medium transition-all bg-indigo-600 text-white shadow-sm flex items-center gap-1.5';
+                } else {
+                    btn.className = 'tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-1.5';
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        /* =========================================================
+           3. PROGRESS TRACKER (localStorage)
+        ========================================================= */
+        const coreSections = ['components', 'applications', 'animation', 'proscons', 'comparison'];
+        let reviewed = JSON.parse(localStorage.getItem('mm_reviewed') || '[]');
+
+        function updateProgressUI() {
+            const pct = Math.round((reviewed.length / coreSections.length) * 100);
+            document.getElementById('progressBar').style.width = pct + '%';
+            document.getElementById('progressText').textContent = pct + '%';
+
+            coreSections.forEach(sec => {
+                const btn = document.getElementById('btn-review-' + sec);
+                if (!btn) return;
+                if (reviewed.includes(sec)) {
+                    btn.innerHTML = '✓ Reviewed';
+                    btn.classList.add('opacity-80');
+                } else {
+                    btn.innerHTML = 'Mark as Reviewed';
+                    btn.classList.remove('opacity-80');
+                }
+            });
+        }
+
+        function markReviewed(sec) {
+            if (!reviewed.includes(sec)) {
+                reviewed.push(sec);
+            } else {
+                reviewed = reviewed.filter(s => s !== sec);
+            }
+            localStorage.setItem('mm_reviewed', JSON.stringify(reviewed));
+            updateProgressUI();
+        }
+        updateProgressUI();
+
+        /* =========================================================
+           4. INTERACTIVE COMPONENT DEMOS
+        ========================================================= */
+        function changeTextDemo(fontClass) {
+            const el = document.getElementById('textDemoSample');
+            el.className = `mt-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-sm transition-all ${fontClass}`;
+        }
+
+        function randomizeChart() {
+            const heights = [15, 22, 30, 38, 42].sort(() => Math.random() - 0.5);
+            ['gBar1', 'gBar2', 'gBar3'].forEach((id, i) => {
+                const h = heights[i];
+                const bar = document.getElementById(id);
+                bar.setAttribute('height', h);
+                bar.setAttribute('y', 45 - h);
+            });
+        }
+
+        // Web Audio API Synthesizer Demo
+        let audioCtx;
+        function getAudioCtx() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+        function playSampleChime(freq) {
+            const ctx = getAudioCtx();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, ctx.currentTime);
+            gain.gain.setValueAtTime(0.2, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.6);
+
+            const btn = document.getElementById('audioChimeBtn');
+            btn.classList.remove('audio-pulse');
+            void btn.offsetWidth;
+            btn.classList.add('audio-pulse');
+        }
+        function playChord() {
+            [261.63, 329.63, 392.00, 523.25].forEach((f, i) => {
+                setTimeout(() => playSampleChime(f), i * 80);
+            });
+        }
+
+        // Live FPS Slider Demo
+        const fpsSlider = document.getElementById('fpsSlider');
+        const fpsLabel = document.getElementById('fpsValueLabel');
+        const fpsBall = document.getElementById('fpsBall');
+        let fpsInterval;
+        let ballPos = 0;
+        let ballDir = 1;
+        let frameNum = 1;
+
+        function startFpsDemo(fps) {
+            clearInterval(fpsInterval);
+            fpsLabel.textContent = fps + ' FPS';
+            const stepPercent = Math.max(2, Math.round(60 / fps) * 2.2);
+            fpsInterval = setInterval(() => {
+                ballPos += stepPercent * ballDir;
+                if (ballPos >= 86) { ballPos = 86; ballDir = -1; }
+                if (ballPos <= 0) { ballPos = 0; ballDir = 1; }
+                frameNum = (frameNum % fps) + 1;
+                fpsBall.style.transform = `translateX(${ballPos * 3.5}px)`;
+                fpsBall.textContent = 'F' + frameNum;
+            }, 1000 / fps);
+        }
+        fpsSlider.addEventListener('input', (e) => startFpsDemo(parseInt(e.target.value)));
+        startFpsDemo(12);
+
+        /* =========================================================
+           5. POPULATE APPLICATIONS & PROS/CONS
+        ========================================================= */
+        const appsGrid = document.getElementById('applicationsGrid');
+        applicationsData.forEach(app => {
+            const card = document.createElement('div');
+            card.className = 'bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all';
+            card.innerHTML = `
+                <div class="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center text-2xl mb-4">${app.icon}</div>
+                <h3 class="text-lg font-bold">${app.title}</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">${app.desc}</p>
+            `;
+            appsGrid.appendChild(card);
+        });
+
+        function renderChecklist(items, containerId, accent) {
+            const container = document.getElementById(containerId);
+            items.forEach(text => {
+                const label = document.createElement('label');
+                label.className = 'flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-colors';
+                label.innerHTML = `
+                    <input type="checkbox" class="mt-1 w-4 h-4 rounded accent-${accent}-600 cursor-pointer shrink-0">
+                    <span class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${text}</span>
+                `;
+                container.appendChild(label);
+            });
+        }
+        renderChecklist(advantagesData, 'advantagesList', 'emerald');
+        renderChecklist(disadvantagesData, 'disadvantagesList', 'rose');
+
+        /* =========================================================
+           6. FLIPBOOK SCRUBBER DEMO (Tab 3)
+        ========================================================= */
+        const fbFrames = [
+            { y: 116, rx: 28, ry: 20, sRx: 28, desc: 'Frame 1: Squash & Prep' },
+            { y: 92,  rx: 21, ry: 27, sRx: 20, desc: 'Frame 2: Launch Stretch' },
+            { y: 60,  rx: 23, ry: 25, sRx: 14, desc: 'Frame 3: Rising Up' },
+            { y: 38,  rx: 24, ry: 24, sRx: 10, desc: 'Frame 4: Peak Apex' },
+            { y: 42,  rx: 24, ry: 24, sRx: 11, desc: 'Frame 5: Hanging' },
+            { y: 72,  rx: 22, ry: 26, sRx: 16, desc: 'Frame 6: Falling Fast' },
+            { y: 105, rx: 26, ry: 22, sRx: 24, desc: 'Frame 7: Impact' },
+            { y: 116, rx: 29, ry: 19, sRx: 30, desc: 'Frame 8: Full Squash' }
+        ];
+        let currentFbFrame = 0;
+        let fbTimer = null;
+
+        function renderFbFrame(idx) {
+            currentFbFrame = idx;
+            const f = fbFrames[idx];
+            const ball = document.getElementById('fbBall');
+            const face = document.getElementById('fbFace');
+            const shadow = document.getElementById('fbShadow');
+            ball.setAttribute('cy', f.y);
+            face.setAttribute('transform', `translate(0, ${f.y - 110})`);
+            shadow.setAttribute('rx', f.sRx);
+            document.getElementById('frameScrubber').value = idx;
+            document.getElementById('frameIndicator').textContent = `Frame ${idx + 1} / 8`;
+            document.getElementById('fbStateDesc').textContent = f.desc;
+        }
+
+        function stepFrame(delta) {
+            renderFbFrame((currentFbFrame + delta + fbFrames.length) % fbFrames.length);
+        }
+
+        function toggleFlipbookPlay() {
+            const btn = document.getElementById('fbPlayBtn');
+            if (fbTimer) {
+                clearInterval(fbTimer);
+                fbTimer = null;
+                btn.textContent = '▶ Play';
+            } else {
+                btn.textContent = '⏸ Pause';
+                fbTimer = setInterval(() => stepFrame(1), 150);
+            }
+        }
+        document.getElementById('frameScrubber').addEventListener('input', e => renderFbFrame(parseInt(e.target.value)));
+        renderFbFrame(0);
+
+        /* =========================================================
+           7. FLASHCARDS LOGIC
+        ========================================================= */
+        let fcIndex = 0;
+        let isFlipped = false;
+
+        function renderFlashcard() {
+            const card = flashcardsData[fcIndex];
+            document.getElementById('fcCategory').textContent = card.category;
+            document.getElementById('fcQuestion').textContent = card.q;
+            document.getElementById('fcAnswer').textContent = card.a;
+            document.getElementById('fcCounter').textContent = `${fcIndex + 1} / ${flashcardsData.length}`;
+            isFlipped = false;
+            document.getElementById('flashcardInner').classList.remove('rotate-y-180');
+        }
+        function flipCard() {
+            isFlipped = !isFlipped;
+            document.getElementById('flashcardInner').classList.toggle('rotate-y-180', isFlipped);
+        }
+        function changeCard(delta) {
+            fcIndex = (fcIndex + delta + flashcardsData.length) % flashcardsData.length;
+            renderFlashcard();
+        }
+        renderFlashcard();
+
+        /* =========================================================
+           8. QUIZ LOGIC
+        ========================================================= */
+        let quizIdx = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+
+        function loadQuizQuestion() {
+            quizAnswered = false;
+            const item = quizData[quizIdx];
+            document.getElementById('quizProgressLabel').textContent = `Question ${quizIdx + 1} of ${quizData.length}`;
+            document.getElementById('quizScoreBadge').textContent = `Score: ${quizScore}`;
+            document.getElementById('quizQuestionText').textContent = item.q;
+            document.getElementById('quizFeedback').className = 'hidden';
+            document.getElementById('quizNextBtn').classList.add('hidden');
+
+            const container = document.getElementById('quizOptionsContainer');
+            container.innerHTML = '';
+            item.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-4 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 hover:bg-indigo-50/50 dark:hover:bg-indigo-950/30 transition-all text-sm font-medium';
+                btn.textContent = opt;
+                btn.onclick = () => selectQuizAnswer(i, btn);
+                container.appendChild(btn);
+            });
+        }
+
+        function selectQuizAnswer(selected, btnEl) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            const item = quizData[quizIdx];
+            const buttons = document.getElementById('quizOptionsContainer').querySelectorAll('button');
+            const fb = document.getElementById('quizFeedback');
+
+            if (selected === item.answer) {
+                quizScore++;
+                btnEl.classList.add('bg-emerald-100', 'dark:bg-emerald-900/40', 'border-emerald-500', 'text-emerald-800', 'dark:text-emerald-200');
+                fb.textContent = '✅ Correct! Great job.';
+                fb.className = 'mt-5 p-4 rounded-2xl text-sm font-medium bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300';
+            } else {
+                btnEl.classList.add('bg-rose-100', 'dark:bg-rose-900/40', 'border-rose-500', 'text-rose-800', 'dark:text-rose-200');
+                buttons[item.answer].classList.add('bg-emerald-100', 'dark:bg-emerald-900/40', 'border-emerald-500');
+                fb.textContent = `❌ Incorrect. The correct answer is: "${item.options[item.answer]}"`;
+                fb.className = 'mt-5 p-4 rounded-2xl text-sm font-medium bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300';
+            }
+            document.getElementById('quizScoreBadge').textContent = `Score: ${quizScore}`;
+            document.getElementById('quizNextBtn').classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            quizIdx++;
+            if (quizIdx < quizData.length) {
+                loadQuizQuestion();
+            } else {
+                document.getElementById('quizActiveView').classList.add('hidden');
+                document.getElementById('quizResultView').classList.remove('hidden');
+                document.getElementById('quizFinalScore').textContent = `You scored ${quizScore} out of ${quizData.length} (${Math.round((quizScore / quizData.length) * 100)}%)`;
+            }
+        }
+
+        function restartQuiz() {
+            quizIdx = 0;
+            quizScore = 0;
+            document.getElementById('quizResultView').classList.add('hidden');
+            document.getElementById('quizActiveView').classList.remove('hidden');
+            loadQuizQuestion();
+        }
+        loadQuizQuestion();
+
+        /* =========================================================
+           9. GLOBAL SEARCH FILTER
+        ========================================================= */
+        const searchInput = document.getElementById('globalSearch');
+        const clearSearchBtn = document.getElementById('clearSearch');
+        const searchBanner = document.getElementById('searchBanner');
+        const searchResultsContainer = document.getElementById('searchResultsContainer');
+
+        searchInput.addEventListener('input', () => {
+            const q = searchInput.value.trim().toLowerCase();
+            if (!q) {
+                searchBanner.classList.add('hidden');
+                clearSearchBtn.classList.add('hidden');
+                return;
+            }
+            clearSearchBtn.classList.remove('hidden');
+            const matches = searchIndex.filter(item => item.title.toLowerCase().includes(q) || item.text.toLowerCase().includes(q));
+            document.getElementById('searchQueryLabel').textContent = q;
+            document.getElementById('searchCount').textContent = `${matches.length} found`;
+            searchResultsContainer.innerHTML = '';
+            matches.slice(0, 6).forEach(m => {
+                const div = document.createElement('button');
+                div.className = 'text-left p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-indigo-100 dark:border-indigo-900 hover:border-indigo-400 transition-all';
+                div.innerHTML = `
+                    <div class="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase">${m.title}</div>
+                    <div class="text-xs text-slate-600 dark:text-slate-300 mt-1 line-clamp-2">${m.text}</div>
+                `;
+                div.onclick = () => switchTab(m.tab);
+                searchResultsContainer.appendChild(div);
+            });
+            searchBanner.classList.remove('hidden');
+        });
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            searchBanner.classList.add('hidden');
+            clearSearchBtn.classList.add('hidden');
+        });
+
+        /* =========================================================
+           10. PERSONAL NOTES (localStorage)
+        ========================================================= */
+        const notesArea = document.getElementById('personalNotesArea');
+        const savedStatus = document.getElementById('noteSavedStatus');
+        notesArea.value = localStorage.getItem('mm_personal_notes') || '';
+        let saveTimeout;
+        notesArea.addEventListener('input', () => {
+            localStorage.setItem('mm_personal_notes', notesArea.value);
+            savedStatus.classList.remove('opacity-0');
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(() => savedStatus.classList.add('opacity-0'), 1500);
+        });
+        function clearPersonalNotes() {
+            notesArea.value = '';
+            localStorage.removeItem('mm_personal_notes');
+        }
+    </script>
+</body>
+</html>
