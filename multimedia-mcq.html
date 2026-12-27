@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multimedia MCQ Quiz</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: #222;
+    }
+
+    .quiz-container {
+      background: #ffffff;
+      width: 100%;
+      max-width: 720px;
+      border-radius: 16px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+    }
+
+    .quiz-header {
+      background: #162d59;
+      color: #fff;
+      padding: 22px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .quiz-header h1 {
+      font-size: 1.4rem;
+      letter-spacing: 0.3px;
+    }
+
+    .progress-badge {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #3b82f6;
+      transition: width 0.3s ease;
+    }
+
+    .quiz-body {
+      padding: 28px;
+    }
+
+    .question-text {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+      line-height: 1.5;
+      color: #1e293b;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 18px;
+      font-size: 1rem;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      color: #1e293b;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: #3b82f6;
+      background: #eff6ff;
+    }
+
+    .option-label {
+      font-weight: 700;
+      text-transform: uppercase;
+      min-width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+
+    .option-btn.correct {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .option-btn.correct .option-label {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #7f1d1d;
+    }
+
+    .option-btn.wrong .option-label {
+      background: #dc2626;
+      color: #fff;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .feedback {
+      min-height: 24px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .feedback.correct {
+      color: #15803d;
+    }
+
+    .feedback.wrong {
+      color: #b91c1c;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-primary:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .score-live {
+      font-weight: 600;
+      color: #475569;
+      font-size: 0.95rem;
+    }
+
+    .result-screen {
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    .result-score {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #1d4ed8;
+      margin: 12px 0;
+    }
+
+    .result-message {
+      font-size: 1.15rem;
+      color: #334155;
+      margin-bottom: 24px;
+    }
+
+    .review-list {
+      text-align: left;
+      margin-top: 24px;
+      max-height: 280px;
+      overflow-y: auto;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 16px;
+    }
+
+    .review-item {
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+      line-height: 1.4;
+    }
+
+    .review-item.ok {
+      background: #f0fdf4;
+      border-left: 4px solid #16a34a;
+    }
+
+    .review-item.bad {
+      background: #fef2f2;
+      border-left: 4px solid #dc2626;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <div class="quiz-header">
+      <h1>Multimedia — MCQ Quiz</h1>
+      <div class="progress-badge" id="progressBadge">Question 1 of 13</div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="quiz-body">
+      <div id="quizScreen">
+        <div class="question-text" id="questionText"></div>
+        <div class="options-list" id="optionsList"></div>
+        <div class="feedback" id="feedback"></div>
+        <div class="controls">
+          <div class="score-live" id="scoreLive">Score: 0</div>
+          <div>
+            <button class="btn btn-primary" id="nextBtn" disabled>Next Question</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="resultScreen" class="result-screen hidden">
+        <h2>Quiz Completed!</h2>
+        <div class="result-score" id="finalScore">0 / 13</div>
+        <div class="result-message" id="resultMessage"></div>
+        <button class="btn btn-primary" id="restartBtn">Restart Quiz</button>
+        <div class="review-list" id="reviewList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "Application software ________ used to create multimedia presentation.",
+        options: ["Authoring tool", "Editing tool", "Multimedia tool", "Animated tool"],
+        answer: 0
+      },
+      {
+        q: "The authoring tool provide an important framework to arrange and edit multimedia element like ________.",
+        options: ["Text and pictures", "Audio and video", "Animation", "All of the these"],
+        answer: 3
+      },
+      {
+        q: "________ is any combination of text, graphic art, sound, animation, and video delivered to you by computer or other electronic devices.",
+        options: ["Multimedia", "Hyper media", "Presentation", "movie"],
+        answer: 0
+      },
+      {
+        q: "Which one of the following is the characteristic of a multimedia system?",
+        options: ["high storage", "high data rates", "both a and b", "none of the mentioned"],
+        answer: 2
+      },
+      {
+        q: "A smaller version of image is called ________.",
+        options: ["Bitmap", "Clipart", "Thumbnail", "Portable network graphic"],
+        answer: 2
+      },
+      {
+        q: "Which of the following sound formats are used by Microsoft explorer?",
+        options: ["MP3", "MIDI", "Wav", "All of the these"],
+        answer: 3
+      },
+      {
+        q: "Which one of the following is an example of multimedia?",
+        options: ["PPT Presentation", "Animation Project", "Movie", "All of the above"],
+        answer: 3
+      },
+      {
+        q: "When we allow an end-user to control the navigation of a multimedia project, it is known as ________.",
+        options: ["Nonlinear Multimedia", "Interactive Multimedia", "Both a and b", "None"],
+        answer: 2
+      },
+      {
+        q: "Image file formats is ________.",
+        options: ["PMD", "GIF", "MIDI", "DTP"],
+        answer: 1
+      },
+      {
+        q: "Bitmap image are made of ________.",
+        options: ["Pictures", "Pixels", "Lines and curve", "None of the these"],
+        answer: 1
+      },
+      {
+        q: "Which is not an image file format?",
+        options: ["Gif", "Tiff", "Jpeg", "WAV"],
+        answer: 3
+      },
+      {
+        q: "An image editing software is ________.",
+        options: ["MS-Word", "PageMaker", "Photoshop", "None of the these"],
+        answer: 2
+      },
+      {
+        q: "Which is not an audio format?",
+        options: ["MP3", "WAV", "AVI", "ACC"],
+        answer: 2
+      }
+    ];
+
+    const labels = ["a", "b", "c", "d"];
+    let currentIndex = 0;
+    let score = 0;
+    let userAnswers = [];
+
+    const questionText = document.getElementById("questionText");
+    const optionsList = document.getElementById("optionsList");
+    const feedback = document.getElementById("feedback");
+    const nextBtn = document.getElementById("nextBtn");
+    const progressBadge = document.getElementById("progressBadge");
+    const progressBar = document.getElementById("progressBar");
+    const scoreLive = document.getElementById("scoreLive");
+    const quizScreen = document.getElementById("quizScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const finalScore = document.getElementById("finalScore");
+    const resultMessage = document.getElementById("resultMessage");
+    const reviewList = document.getElementById("reviewList");
+    const restartBtn = document.getElementById("restartBtn");
+
+    function loadQuestion() {
+      const current = questions[currentIndex];
+      questionText.textContent = `${currentIndex + 1}. ${current.q}`;
+      progressBadge.textContent = `Question ${currentIndex + 1} of ${questions.length}`;
+      progressBar.style.width = `${(currentIndex / questions.length) * 100}%`;
+      feedback.textContent = "";
+      feedback.className = "feedback";
+      nextBtn.disabled = true;
+      nextBtn.textContent =
+        currentIndex === questions.length - 1 ? "Finish Quiz" : "Next Question";
+
+      optionsList.innerHTML = "";
+      current.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `<span class="option-label">${labels[idx]}</span><span>${opt}</span>`;
+        btn.addEventListener("click", () => selectOption(idx));
+        optionsList.appendChild(btn);
+      });
+    }
+
+    function selectOption(selectedIdx) {
+      const current = questions[currentIndex];
+      const buttons = optionsList.querySelectorAll(".option-btn");
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === current.answer) {
+          btn.classList.add("correct");
+        } else if (idx === selectedIdx && selectedIdx !== current.answer) {
+          btn.classList.add("wrong");
+        }
+      });
+
+      const isCorrect = selectedIdx === current.answer;
+      if (isCorrect) {
+        score++;
+        feedback.textContent = "Correct!";
+        feedback.classList.add("correct");
+      } else {
+        feedback.textContent = `Wrong! Correct answer: ${labels[current.answer]}. ${current.options[current.answer]}`;
+        feedback.classList.add("wrong");
+      }
+
+      userAnswers.push({
+        question: current.q,
+        selected: selectedIdx,
+        correct: current.answer,
+        options: current.options,
+        isCorrect
+      });
+
+      scoreLive.textContent = `Score: ${score}`;
+      nextBtn.disabled = false;
+    }
+
+    function showResults() {
+      progressBar.style.width = "100%";
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+
+      const percent = Math.round((score / questions.length) * 100);
+      finalScore.textContent = `${score} / ${questions.length} (${percent}%)`;
+
+      if (percent >= 85) {
+        resultMessage.textContent = "Excellent work! You know this chapter really well.";
+      } else if (percent >= 60) {
+        resultMessage.textContent = "Good job! Review the missed questions below.";
+      } else {
+        resultMessage.textContent = "Keep practicing! Review the answers below and try again.";
+      }
+
+      reviewList.innerHTML = userAnswers
+        .map(
+          (item, i) => `
+        <div class="review-item ${item.isCorrect ? "ok" : "bad"}">
+          <strong>Q${i + 1}:</strong> ${item.question}<br />
+          <span>Your answer: <strong>${labels[item.selected]}. ${item.options[item.selected]}</strong></span>
+          ${
+            item.isCorrect
+              ? " ✅"
+              : `<br /><span>Correct answer: <strong>${labels[item.correct]}. ${item.options[item.correct]}</strong></span>`
+          }
+        </div>`
+        )
+        .join("");
+    }
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+        loadQuestion();
+      } else {
+        showResults();
+      }
+    });
+
+    restartBtn.addEventListener("click", () => {
+      currentIndex = 0;
+      score = 0;
+      userAnswers = [];
+      scoreLive.textContent = "Score: 0";
+      resultScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      loadQuestion();
+    });
+
+    loadQuestion();
+  </script>
+</body>
+</html>
